@@ -1,6 +1,7 @@
 (() => {
   const WA = "https://wa.me/message/TVSVU5W7NEW3B1";
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // same motion on every device: the brand wants the intro and ticker everywhere
+  const reduced = false;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- pieces ---------- */
@@ -177,7 +178,9 @@
   };
   const loads = imgs.map(img => img.complete ? Promise.resolve(tick()) :
     new Promise(r => { img.onload = img.onerror = () => { tick(); r(); }; }));
-  const minWait = new Promise(r => setTimeout(r, reduced ? 0 : 1300));
+  const fontsReady = (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]) : Promise.resolve())
+    .then(() => document.body.classList.add("fonts-ok"));
+  const minWait = fontsReady.then(() => new Promise(r => setTimeout(r, reduced ? 0 : 2200)));
   Promise.all([Promise.all(loads), minWait]).then(() => {
     count.textContent = "100";
     document.body.classList.remove("is-loading");
@@ -296,7 +299,7 @@
       cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
       px += (x - px) * 0.1; py += (y - py) * 0.1;
       cur.style.translate = `${cx}px ${cy}px`;
-      prev.style.left = px + "px"; prev.style.top = py + "px";
+      prev.style.left = (innerWidth * 0.74) + "px"; prev.style.top = py + "px";
       requestAnimationFrame(loop);
     };
     loop();
