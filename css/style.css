@@ -73,10 +73,17 @@ body.is-loaded .loader { transform: translateY(-100%); }
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 18px var(--pad);
-  color: var(--bone);
-  mix-blend-mode: difference;
+  color: var(--ink);
+  transition: transform .6s var(--ease), background .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
   font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
 }
+.head.solid {
+  background: rgba(246, 242, 236, .94);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: rgba(21, 17, 15, .08);
+}
+.head.up { transform: translateY(-100%); }
 .head nav { display: flex; gap: clamp(14px, 2vw, 32px); align-items: center; }
 .head__right { justify-content: flex-end; }
 .head nav a { position: relative; }
@@ -124,12 +131,12 @@ body.is-loaded .hero__img img { transform: scale(1); }
   font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--bone);
 }
 .hero__img--a { width: clamp(140px, 13.5vw, 240px); aspect-ratio: 3/4; margin-top: 17vh; transition-delay: .25s; }
-.hero__img--b { width: min(30vw, calc((100svh - 270px) / 1.39), 520px); aspect-ratio: 562/780; transition-delay: .1s; }
+.hero__img--b { width: min(30vw, calc((100svh - 96px - 4vh - 9.1vw - 60px) / 1.39), 520px); aspect-ratio: 562/780; transition-delay: .1s; }
 .hero__img--c { width: clamp(140px, 13.5vw, 240px); aspect-ratio: 572/780; margin-top: 7vh; transition-delay: .4s; }
 
 .hero__title {
   position: relative; z-index: 2;
-  margin-top: -.36em;
+  margin-top: .12em;
   font-family: var(--serif); font-weight: 400;
   font-size: 11.4vw;
   line-height: .8; letter-spacing: -.04em;
@@ -145,7 +152,7 @@ body.is-loaded .hero__img img { transform: scale(1); }
 body.is-loaded .hero__title .w { transform: none; }
 
 .hero__cta {
-  position: absolute; left: var(--pad); bottom: calc(11.4vw * .8 + 6vh); z-index: 3;
+  position: absolute; left: var(--pad); bottom: calc(11.4vw * .8 + 9vh); z-index: 3;
   display: inline-flex; align-items: center; gap: 14px;
   font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
 }
@@ -182,7 +189,7 @@ body.is-loaded .hero__title .w { transform: none; }
   text-indent: 2.2em;
 }
 .intro__sign { grid-column: 3 / 12; margin-top: 40px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--sand); }
-.reveal-text .wd { display: inline-block; opacity: .14; transition: opacity .5s linear; }
+.reveal-text .wd { display: inline-block; text-indent: 0; opacity: .14; transition: opacity .5s linear; }
 .reveal-text .wd.on { opacity: 1; }
 
 /* ---------- chapter bordeaux ---------- */
@@ -455,6 +462,16 @@ body.is-loaded .hero__title .w { transform: none; }
 .cursor.on { transform: scale(1); }
 @media (hover: none) { .cursor, .cats__preview { display: none; } }
 
+
+/* ---------- large screens: keep low-res photos sharp ---------- */
+@media (min-width: 1500px) {
+  .coll__grid { max-width: 1500px; margin: 0 auto; }
+  .chapter__img--front { max-width: 600px; justify-self: end; width: 100%; }
+  .chapter__img--back { max-width: 480px; width: 100%; }
+  .roma__img--flat { max-width: 560px; justify-self: end; width: 100%; }
+  .roma__img--street { max-width: 600px; width: 100%; }
+  .quote__img { max-width: 520px; justify-self: end; width: 100%; }
+}
 
 /* ---------- mobile chrome: menu, dock, thumbs ---------- */
 .show-s { display: none !important; }

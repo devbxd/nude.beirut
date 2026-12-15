@@ -234,8 +234,9 @@
     const vh = innerHeight;
     const y = scrollY;
 
+    head.classList.toggle("solid", y > 20);
+    head.classList.toggle("up", y > lastY && y > 120 && !document.body.classList.contains("menu-open"));
     if (innerWidth <= 720) {
-      head.classList.toggle("up", y > lastY && y > 120);
       const oTop = order.getBoundingClientRect().top;
       dock.classList.toggle("on", y > vh * 0.8 && oTop > vh * 0.6 && !panel.classList.contains("open"));
     }
