@@ -168,7 +168,7 @@ body.is-loaded .hero__title .w { transform: none; }
 }
 .ticker__track {
   display: inline-flex; gap: 28px;
-  animation: tick 38s linear infinite;
+  animation: tick 60s linear infinite;
   font-family: var(--serif); font-style: italic;
   font-size: clamp(18px, 2vw, 28px);
 }
@@ -359,11 +359,10 @@ body.is-loaded .hero__title .w { transform: none; }
 /* ---------- lookbook ---------- */
 .look { position: relative; height: 420vh; background: var(--ink); color: var(--bone); }
 .look__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
-.look__track { display: flex; align-items: center; gap: clamp(30px, 5vw, 90px); padding: 0 var(--pad) 0 0; will-change: transform; }
+.look__track { display: flex; align-items: center; gap: clamp(30px, 5vw, 90px); padding: 0 var(--pad) 0 0; flex: 0 0 auto; will-change: transform; }
 .look__intro {
-  flex: 0 0 auto; width: clamp(280px, 34vw, 540px);
+  flex: 0 0 auto; width: clamp(300px, 32vw, 560px);
   padding: 0 var(--pad);
-  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
 }
 .look__intro h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.4vw, 92px); line-height: .95; letter-spacing: -.03em; margin: 18px 0 22px; }
 .look__sub { color: rgba(238, 232, 223, .6); font-size: 15px; }

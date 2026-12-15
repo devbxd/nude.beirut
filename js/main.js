@@ -221,9 +221,6 @@
   const look = document.querySelector(".look");
   const track = document.querySelector(".look__track");
   const intro = document.querySelector(".look__intro");
-  const romaLetters = [...document.querySelectorAll(".roma__word span")];
-  const roma = document.querySelector(".roma");
-  const heroImgs = [...document.querySelectorAll(".hero__img img")];
 
   const head = document.querySelector(".head");
   const dock = $("dock");
@@ -235,7 +232,7 @@
     const y = scrollY;
 
     head.classList.toggle("solid", y > 20);
-    head.classList.toggle("up", y > lastY && y > 120 && !document.body.classList.contains("menu-open"));
+    head.classList.toggle("up", innerWidth <= 720 && y > lastY && y > 120 && !document.body.classList.contains("menu-open"));
     if (innerWidth <= 720) {
       const oTop = order.getBoundingClientRect().top;
       dock.classList.toggle("on", y > vh * 0.8 && oTop > vh * 0.6 && !panel.classList.contains("open"));
@@ -253,22 +250,35 @@
       const r = look.getBoundingClientRect();
       const total = look.offsetHeight - vh;
       const p = Math.min(1, Math.max(0, -r.top / total));
-      const startX = intro.offsetWidth;
-      const max = track.scrollWidth - innerWidth + startX;
-      track.style.transform = `translate3d(${startX - p * max}px,0,0)`;
-      intro.style.opacity = String(Math.max(0, 1 - p * 4));
+      const max = Math.max(0, track.scrollWidth - innerWidth);
+      track.style.transform = `translate3d(${-p * max}px,0,0)`;
     }
 
-    if (roma && !reduced) {
-      const r = roma.getBoundingClientRect();
-      const p = (vh - r.top) / (vh + r.height);
-      romaLetters.forEach((s, i) => s.style.setProperty("--y", `${(i % 2 ? -1 : 1) * (0.5 - p) * 60}px`));
-    }
-
-    if (!reduced && scrollY < vh) {
-      heroImgs.forEach((img, i) => { img.parentElement.style.translate = `0 ${scrollY * (0.08 + i * 0.07) * -1}px`; });
-    }
   }
+  // lookbook intro: inside the moving track on desktop, above it on phones
+  const sticky = document.querySelector(".look__sticky");
+  function placeIntro() {
+    if (innerWidth > 720) { if (intro.parentElement !== track) track.prepend(intro); }
+    else { if (intro.parentElement !== sticky) sticky.prepend(intro); track.style.transform = ""; }
+  }
+  placeIntro();
+  addEventListener("resize", placeIntro);
+
+  // ticker: fill the width, constant calm speed
+  const tk = document.querySelector(".ticker__track");
+  function buildTicker() {
+    if (!tk.dataset.base) tk.dataset.base = tk.innerHTML;
+    const base = tk.dataset.base;
+    tk.innerHTML = base;
+    let set = base;
+    while (tk.scrollWidth < innerWidth + 200) { set += base; tk.innerHTML = set; }
+    const half = tk.scrollWidth;
+    tk.innerHTML = set + set;
+    tk.style.animationDuration = (half / 45) + "s";
+  }
+  document.fonts ? document.fonts.ready.then(buildTicker) : buildTicker();
+  addEventListener("resize", buildTicker);
+
   let ticking = false;
   addEventListener("scroll", () => {
     if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
