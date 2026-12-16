@@ -1,7 +1,8 @@
 /* Car Check Rental */
 :root {
-  --y: #F5C400;
-  --y2: #FFD62E;
+  --y: #F1F1EE;
+  --logo: #F5C400;
+  --y2: #FFFFFF;
   --k: #0A0A0A;
   --k2: #121212;
   --k3: #1B1B1B;
@@ -27,11 +28,8 @@ button { background: none; border: 0; cursor: pointer; }
 [lang="ar"] { font-family: "Noto Kufi Arabic", sans-serif; }
 
 /* wide / condensed helpers via variable width axis */
-h1, h2, h3, .brand__word, .foot__big, .card__model, .viewer__name {
-  font-variation-settings: "wdth" 125;
-  text-transform: uppercase;
-  letter-spacing: -.01em;
-}
+h1, h2, h3, .card__model, .viewer__name { font-variation-settings: "wdth" 100; letter-spacing: -.025em; font-weight: 600 !important; }
+.brand__word, .foot__big { font-variation-settings: "wdth" 125; text-transform: uppercase; }
 .sec-num, .hero__kicker, .hero__strip, .top__nav, .top__call, .filters button, .btn,
 .card__make, .specs, .book__info span, .foot__row, .viewer__label, .hero__hint, .viewer__hint, .brand__tag {
   font-variation-settings: "wdth" 70;
@@ -47,11 +45,11 @@ h1, h2, h3, .brand__word, .foot__big, .card__model, .viewer__name {
   background: linear-gradient(var(--k) 0%, rgba(10, 10, 10, .85) 60%, rgba(10, 10, 10, 0));
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand__icon { width: 46px; height: 30px; color: var(--y); }
+.brand__icon { width: 46px; height: 30px; color: var(--logo); }
 .brand__word { display: flex; flex-direction: column; line-height: .86; font-weight: 900; font-size: 17px; }
 .brand__tag {
   align-self: flex-end; margin-bottom: 1px;
-  background: var(--y); color: var(--k); font-weight: 800; font-size: 11px; padding: 2px 6px;
+  border: 1px solid #555; color: var(--w); font-weight: 600; font-size: 11px; padding: 2px 6px;
 }
 .top__nav { display: flex; gap: 28px; font-size: 14px; font-weight: 600; }
 .top__nav a:hover, .top__call:hover { color: var(--y); }
@@ -82,7 +80,7 @@ h1, h2, h3, .brand__word, .foot__big, .card__model, .viewer__name {
 .hero__kicker { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #b9e7b0; margin-bottom: 22px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ad26a; box-shadow: 0 0 0 4px rgba(74, 210, 106, .18); }
 .hero h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: .9; font-weight: 900; }
-.hero h1 span { color: var(--y); }
+.hero h1 span { color: #9a9a96; }
 .hero__ar { margin: 22px 0 30px; color: #cfcfca; font-size: 17px; text-align: left; }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero__corner {
@@ -240,3 +238,19 @@ h1, h2, h3, .brand__word, .foot__big, .card__model, .viewer__name {
   .viewer__info { border-left: 0; border-top: 1px solid var(--line); padding: 20px var(--pad) 26px; }
   .viewer__close { background: var(--k); padding: 6px 10px; }
 }
+
+/* sober pass */
+.hero__corner, .hero__hint, .card__art, .card__tag, .card__open i, .card::after { display: none !important; }
+.hero__kicker { color: var(--mute); } .dot { display: none; }
+.hero h1 { font-size: clamp(40px, 4.6vw, 76px); line-height: 1; }
+.sec-head h2, .book h2 { font-size: clamp(30px, 3.2vw, 48px); line-height: 1.05; }
+.card__model { font-size: clamp(24px, 2vw, 30px); line-height: 1.05; margin-bottom: 40px; }
+.card__open { color: var(--w); }
+.top__call { border-color: #444; color: var(--w); }
+.foot__big { color: #1e1e1e; }
+.btn { font-variation-settings: "wdth" 100; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.steps__n { color: var(--w); }
+.steps li { border-top-color: #444; }
+.checks svg { color: var(--w); }
+.card { min-height: 0 !important; }
+.card__model { margin-bottom: 26px; }

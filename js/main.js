@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const PHONE = "96170933665";
 let viewerOpen = false;
@@ -75,7 +76,7 @@ const aoTex = new THREE.TextureLoader().load("models/ferrari_ao.png");
 
 function buildCar(gltf, paint) {
   const car = gltf.scene.children[0].clone(true);
-  const body = new THREE.MeshPhysicalMaterial({ color: paint, metalness: 0.9, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 });
+  const body = new THREE.MeshPhysicalMaterial({ color: paint, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.02 });
   const details = new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 1, roughness: 0.35 });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.25, roughness: 0, transmission: 1 });
   car.getObjectByName("body").material = body;
@@ -91,7 +92,7 @@ function buildCar(gltf, paint) {
   return { car, body };
 }
 
-function makeStage(canvas, { bg = 0x0a0a0a, grid = true } = {}) {
+function makeStage(canvas, { bg = 0x0a0a0a, grid = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -105,11 +106,13 @@ function makeStage(canvas, { bg = 0x0a0a0a, grid = true } = {}) {
     g.material.opacity = 0.6; g.material.transparent = true; g.material.depthWrite = false;
     scene.add(g);
   }
-  // thin yellow ring on the floor, like a turntable
-  const ring = new THREE.Mesh(new THREE.RingGeometry(3.05, 3.1, 128), new THREE.MeshBasicMaterial({ color: 0xF5C400, side: THREE.DoubleSide }));
-  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002;
-  scene.add(ring);
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.35, metalness: 0.2 }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  new RGBELoader().load("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_08_1k.hdr", hdr => {
+    scene.environment = pmrem.fromEquirectangular(hdr).texture; hdr.dispose();
+  });
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.enablePan = false;
@@ -124,7 +127,7 @@ function fit(stage, canvas, offsetX = 0) {
   if (!w || !h) return;
   stage.renderer.setSize(w, h, false);
   stage.camera.aspect = w / h;
-  stage.camera.fov = w / h < 1 ? 48 : w / h < 1.3 ? 42 : 36;
+  stage.camera.fov = w / h < 1 ? 40 : w / h < 1.3 ? 34 : 28;
   if (offsetX) stage.camera.setViewOffset(w, h, -w * offsetX, 0, w, h); else stage.camera.clearViewOffset();
   stage.camera.updateProjectionMatrix();
 }
@@ -132,10 +135,10 @@ function fit(stage, canvas, offsetX = 0) {
 /* ---------- hero: luxury car on a turntable ---------- */
 const heroCanvas = document.getElementById("hero3d");
 const hero = makeStage(heroCanvas);
-hero.camera.position.set(5.2, 1.6, -5.4);
+hero.camera.position.set(6.4, 1.25, -6.6);
 hero.controls.enableZoom = false;
 hero.controls.autoRotate = true;
-hero.controls.autoRotateSpeed = 1.6;
+hero.controls.autoRotateSpeed = 1.1;
 const heroOffset = () => (innerWidth > 720 ? 0.17 : 0);
 fit(hero, heroCanvas, heroOffset());
 addEventListener("resize", () => fit(hero, heroCanvas, heroOffset()));
@@ -144,7 +147,7 @@ let heroVisible = true;
 new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(heroCanvas);
 
 getCar().then(gltf => {
-  const { car } = buildCar(gltf, 0xF5C400);
+  const { car } = buildCar(gltf, 0x9c0a0a);
   hero.scene.add(car);
 });
 (function heroLoop() {
