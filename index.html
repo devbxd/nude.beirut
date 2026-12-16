@@ -3,155 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Check Rental | Family cars, Lebanon</title>
-<meta name="description" content="Car Check Rental. Family SUVs and 7 to 8 seaters, checked before every trip. Book on WhatsApp, Lebanon.">
-<meta name="theme-color" content="#0B0B0B">
+<title>Car Check Rental | Family cars for rent in Lebanon</title>
+<meta name="description" content="Car Check Rental. SUVs and 7 to 8 seat family cars for rent in Lebanon. Book on WhatsApp.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Kufi+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-} }
-</script>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <a href="#" class="brand" aria-label="Car Check Rental">
-    <svg class="brand__icon" viewBox="0 0 64 40" aria-hidden="true"><path d="M14 6h22v4h-6v4h12l6 6h4v-6h4v20h-4v-6h-4l-6 6H22l-6-6h-6v6H6V14h4v6h4z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg>
-    <span class="brand__word"><b>CAR</b><b>CHECK</b></span>
-    <span class="brand__tag">Rental</span>
+    <svg class="brand__icon" viewBox="0 0 64 40" aria-hidden="true"><path d="M14 6h22v4h-6v4h12l6 6h4v-6h4v20h-4v-6h-4l-6 6H22l-6-6h-6v6H6V14h4v6h4z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>
+    <span class="brand__word">CAR<br>CHECK</span>
   </a>
   <nav class="top__nav">
-    <a href="#fleet">Fleet</a>
+    <a href="#cars">Cars</a>
     <a href="#how">How it works</a>
     <a href="#book">Book</a>
   </nav>
-  <a class="top__call" href="tel:+96170933665">+961 70 933 665</a>
+  <a class="top__phone" href="tel:+96170933665">+961 70 933 665</a>
 </header>
 
-<main>
-
-  <!-- HERO with live 3D car -->
-  <section class="hero">
-    <canvas id="hero3d" aria-label="3D luxury car turning on a stand"></canvas>
-    <div class="hero__shade"></div>
-    <div class="hero__copy">
-      <p class="hero__kicker"><span class="dot"></span> Open today 09:00 – 18:00</p>
-      <h1>Family cars,<br><span>checked before every trip.</span></h1>
-      <p class="hero__ar" lang="ar" dir="rtl">سيارات عائلية للإيجار، مفحوصة قبل كل رحلة</p>
-      <div class="hero__cta">
-        <a href="#fleet" class="btn btn--y">See the fleet</a>
-        <a href="#book" class="btn btn--line">Book on WhatsApp</a>
-      </div>
+<section class="hero">
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/desert-poster.jpg">
+    <source src="video/desert.mp4" type="video/mp4">
+  </video>
+  <div class="hero__fade"></div>
+  <div class="hero__text">
+    <p class="hero__small">Car Check Rental &middot; Lebanon</p>
+    <h1>Family cars for rent.</h1>
+    <p class="hero__lead">SUVs and 7 to 8 seaters, inspected before every rental.</p>
+    <p class="hero__ar" lang="ar" dir="rtl">سيارات عائلية للإيجار في لبنان</p>
+    <div class="hero__actions">
+      <a href="#cars" class="btn btn--white">See the cars</a>
+      <a href="https://wa.me/96170933665" target="_blank" rel="noopener" class="link">Message us on WhatsApp</a>
     </div>
-    <div class="hero__corner" aria-hidden="true"></div>
-    <ul class="hero__strip">
-      <li><b>Checked</b> before every rental</li>
-      <li><b>5 to 8</b> seats</li>
-      <li><b>One message</b> to book</li>
-    </ul>
-    <p class="hero__hint">Drag to turn</p>
-  </section>
+  </div>
+</section>
 
-  <!-- FLEET -->
-  <section class="fleet" id="fleet">
-    <div class="sec-head">
-      <p class="sec-num">01</p>
-      <h2>The fleet</h2>
-      <div class="filters" role="tablist">
+<main>
+  <section class="cars" id="cars">
+    <div class="cars__head">
+      <h2>Our cars</h2>
+      <div class="filters" id="filters">
         <button class="on" data-f="all">All</button>
         <button data-f="7">7+ seats</button>
         <button data-f="suv">SUV</button>
-        <button data-f="van">Van</button>
-        <button data-f="hybrid">Hybrid</button>
+        <button data-f="van">Minivan</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
 
-  <!-- HOW -->
   <section class="how" id="how">
-    <div class="sec-head">
-      <p class="sec-num">02</p>
-      <h2>How it works</h2>
-    </div>
-    <ol class="steps">
-      <li><span class="steps__n">1</span><h3>Pick a car</h3><p>Choose the size you need. Open any car in 3D to see it from every side.</p></li>
-      <li><span class="steps__n">2</span><h3>Send your dates</h3><p>One WhatsApp message with your dates and pick-up place. We answer with the rate.</p></li>
-      <li><span class="steps__n">3</span><h3>We check, you drive</h3><p>Oil, engine, tyres, brakes. Every car goes through our check before it leaves.</p></li>
+    <h2>How it works</h2>
+    <ol class="how__list">
+      <li><span>01</span><h3>Choose a car</h3><p>Pick the size that fits your family and your luggage.</p></li>
+      <li><span>02</span><h3>Send your dates</h3><p>One WhatsApp message with your dates and pick-up place. We reply with the price.</p></li>
+      <li><span>03</span><h3>Pick it up</h3><p>Every car is inspected before it leaves: oil, engine, tyres and brakes.</p></li>
     </ol>
-    <div class="checks">
-      <div><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 16h22l6-6h4M8 16v-5h10l3 5M32 10v-4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Oil check</span></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="currentColor" stroke-width="2.4"/></svg><span>Engine check</span></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Tyres &amp; brakes</span></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.4"/></svg><span>And more</span></div>
-    </div>
   </section>
 
-  <!-- BOOK -->
   <section class="book" id="book">
-    <div class="book__l">
-      <p class="sec-num">03</p>
-      <h2>Book in<br>one message.</h2>
-      <p class="book__ar" lang="ar" dir="rtl">احجز سيارتك برسالة واحدة على واتساب</p>
-      <ul class="book__info">
-        <li><span>Phone</span><a href="tel:+96170933665">+961 70 933 665</a></li>
-        <li><span>Hours</span>Every day, 09:00 – 18:00</li>
-        <li><span>Where</span>Lebanon</li>
-      </ul>
+    <div class="book__text">
+      <h2>Book a car</h2>
+      <p>Fill this in and WhatsApp opens with your message ready to send.</p>
+      <dl class="book__info">
+        <dt>Phone</dt><dd><a href="tel:+96170933665">+961 70 933 665</a></dd>
+        <dt>Hours</dt><dd>09:00 – 18:00</dd>
+        <dt>Where</dt><dd>Lebanon</dd>
+      </dl>
     </div>
-    <form class="book__form" id="bookForm">
-      <label>Car
-        <select name="car" id="carSelect"></select>
-      </label>
-      <div class="row">
-        <label>Pick-up<input type="date" name="from" required></label>
-        <label>Return<input type="date" name="to" required></label>
+    <form class="form" id="bookForm">
+      <label>Car<select name="car" id="carSelect"></select></label>
+      <div class="form__row">
+        <label>Pick-up date<input type="date" name="from" required></label>
+        <label>Return date<input type="date" name="to" required></label>
       </div>
-      <label>Pick-up place<input type="text" name="place" placeholder="Beirut, airport, Jounieh..."></label>
-      <label>Your name<input type="text" name="name" placeholder="Name"></label>
-      <button class="btn btn--y btn--full" type="submit">Send on WhatsApp</button>
-      <p class="book__note">Opens WhatsApp with your request written for you.</p>
+      <label>Pick-up place<input type="text" name="place" placeholder="Beirut, airport..."></label>
+      <label>Name<input type="text" name="name"></label>
+      <button class="btn btn--black" type="submit">Send on WhatsApp</button>
     </form>
   </section>
-
 </main>
 
 <footer class="foot">
-  <div class="foot__big" aria-hidden="true">CAR CHECK</div>
   <div class="foot__row">
-    <span>Car Check Rental, Lebanon</span>
+    <span class="foot__brand"><svg class="brand__icon" viewBox="0 0 64 40" aria-hidden="true"><path d="M14 6h22v4h-6v4h12l6 6h4v-6h4v20h-4v-6h-4l-6 6H22l-6-6h-6v6H6V14h4v6h4z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg> Car Check Rental</span>
     <a href="tel:+96170933665">+961 70 933 665</a>
-    <span>3D model: Ferrari 458 Italia by vicent091036, CC BY 4.0</span>
+    <span>Lebanon</span>
   </div>
+  <p class="foot__credits">
+    Video: Pexels. Photos: Wikimedia Commons, CC BY-SA 4.0. Toyota Land Cruiser and RAV4 by Mr.choppers,
+    Kia Carnival by MercurySable99, Hyundai Santa Fe by Elise240SX, Nissan Patrol by EurovisionNim, Kia Sportage by LuvsMG481.
+  </p>
 </footer>
 
-<!-- 3D viewer -->
-<div class="viewer" id="viewer" aria-hidden="true">
-  <div class="viewer__box" role="dialog" aria-modal="true" aria-labelledby="v-name">
-    <button class="viewer__close" id="vClose" aria-label="Close">Close ✕</button>
-    <div class="viewer__stage">
-      <canvas id="viewer3d"></canvas>
-      <p class="viewer__hint">Drag to turn · Scroll to zoom</p>
-      <div class="viewer__load" id="vLoad"><span></span></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="s-name">
+    <button class="sheet__close" id="sClose">Close</button>
+    <img class="sheet__img" id="s-img" alt="">
+    <div class="sheet__body">
+      <p class="sheet__make" id="s-make"></p>
+      <h3 class="sheet__name" id="s-name"></h3>
+      <table class="sheet__specs" id="s-specs"></table>
+      <a class="btn btn--black" id="s-wa" target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
-    <aside class="viewer__info">
-      <p class="viewer__make" id="v-make"></p>
-      <h3 class="viewer__name" id="v-name"></h3>
-      <ul class="specs" id="v-specs"></ul>
-      <p class="viewer__label">Colour</p>
-      <div class="swatches" id="v-sw"></div>
-      <a class="btn btn--y btn--full" id="v-book" href="#book">Book this car</a>
-      <p class="viewer__demo">3D preview model. Real car photos and models coming soon.</p>
-    </aside>
   </div>
 </div>
 
-<script type="module" src="js/main.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
