@@ -1,9 +1,7 @@
-# nude beirut
+# Car Check Rental
 
-Website for nude beirut, a women's clothing brand in Beirut.
+Family car rental site (demo), Lebanon. Static: open index.html or deploy the folder.
 
-Static site: open `index.html` or deploy the folder as is (Netlify, Vercel, GitHub Pages).
-
-- `img/`: product photos
-- `js/main.js`: product list (names, references, descriptions); edit there to add or rename pieces
-- Orders go through WhatsApp and Instagram DM, no prices on the site
+- Fleet list: top of js/main.js (placeholder family cars)
+- 3D: three.js, model models/ferrari.glb = Ferrari 458 Italia by vicent091036, CC BY 4.0 (from the three.js examples). Same model is used as the 3D preview for every car until real models are added.
+- Booking form opens WhatsApp (+961 70 933 665) with the request prefilled.

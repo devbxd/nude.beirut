@@ -1,320 +1,222 @@
-(() => {
-  const WA = "https://wa.me/message/TVSVU5W7NEW3B1";
-  // same motion on every device: the brand wants the intro and ticker everywhere
-  const reduced = false;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-  /* ---------- pieces ---------- */
-  // size: l / m / s ; col: grid-column on desktop ; mt: offset
-  const pieces = [
-    { ref: "NB-01", name: "Mocha Faux Fur Coat", cat: "Coats", tags: ["new", "jackets"],
-      imgs: ["fur-coat.jpg", "fur-street.jpg"], contain: [0],
-      desc: "Long-pile faux fur in a warm mocha brown. Wide notch lapels, dropped shoulder, cut to fall past the hip. Throw it over denim and a white tank.",
-      details: ["Faux fur, long pile", "Notch lapel, open front", "Mid-thigh length", "Styled with ripped wide-leg denim"],
-      size: "l", col: "1 / 6" },
-    { ref: "NB-02", name: "Bordeaux Corset Gown", cat: "Evening", tags: ["evening", "corsets"],
-      imgs: ["bordeaux-front.jpg", "bordeaux-back.jpg"],
-      desc: "Strapless satin gown with a boned corset bodice and a soft drape across the waist. Column skirt, floor length, a quiet slit at the back.",
-      details: ["Satin", "Boned corset bodice", "Draped waist", "Floor length"],
-      size: "l", col: "7 / 12", mt: "12vw" },
-    { ref: "NB-04", name: "Roma Western Set", cat: "Sets", tags: ["sets", "corsets"],
-      imgs: ["roma-flat.jpg", "roma-street.jpg"], contain: [0],
-      desc: "Our western set. An oversized ivory shirt with bell cuffs over a tiered ruffle mini, cinched with a laced leather halter. Finished with stitched boots and a worn leather bag.",
-      details: ["Ivory shirt, bell cuffs", "Tiered ruffle mini skirt", "Laced leather halter", "Western boots and shoulder bag"],
-      size: "m", col: "3 / 8" },
-    { ref: "NB-06", name: "Espresso Moto Jacket", cat: "Jackets", tags: ["jackets", "sets"],
-      imgs: ["moto-set.jpg"], contain: [0],
-      desc: "Cropped leather jacket in espresso with gathered sleeves, eyelet trims and a double buckle belt. Laced cuffs. Worn over a black catsuit with slouch wedge boots.",
-      details: ["Leather look", "Gathered sleeves, laced cuffs", "Double buckle belt", "Black catsuit and slouch boots"],
-      size: "m", col: "9 / 13", mt: "8vw" },
-    { ref: "NB-03", name: "Ivory Mandarin Playsuit", cat: "New In", tags: ["new"],
-      imgs: ["ivory-romper.jpg"],
-      desc: "A sharp ivory playsuit with a stand collar, front zip and short set-in sleeves. Tailored at the waist. We wear it with black over-the-knee boots.",
-      details: ["Stand collar", "Front zip", "Short sleeves", "Tailored waist"],
-      size: "m", col: "1 / 5" },
-    { ref: "NB-05", name: "Camel Cape Playsuit", cat: "Sets", tags: ["sets", "new"],
-      imgs: ["camel-cape.jpg"], contain: [0],
-      desc: "Strapless bandeau playsuit in camel with a high-neck cape that falls into full balloon sleeves. Head to toe in one colour, with suede slouch boots and a soft clutch.",
-      details: ["Strapless bandeau", "High-neck cape sleeves", "Suede slouch boots", "Matching clutch"],
-      size: "m", col: "6 / 11", mt: "10vw" },
-    { ref: "NB-07", name: "Contrast Shearling Jacket", cat: "Jackets", tags: ["jackets"],
-      imgs: ["g-shearling.jpg"], contain: [0], small: true,
-      desc: "Cream shearling body with tweed balloon sleeves, a dark collar and a buckled waist. Studded at the pockets, laced at the cuffs.",
-      details: ["Cream shearling body", "Tweed sleeves", "Buckled waist", "Laced cuffs"],
-      size: "s", col: "1 / 4" },
-    { ref: "NB-08", name: "Chocolate Halter Set", cat: "Corsets", tags: ["corsets", "sets"],
-      imgs: ["g-halter-set.jpg"], small: true,
-      desc: "Laced halter top with high-rise wide trousers, both in deep chocolate. A set that does the work for you.",
-      details: ["Laced halter top", "High-rise wide trousers", "Chocolate brown"],
-      size: "s", col: "4 / 7" },
-    { ref: "NB-09", name: "Fringe Bouclé Blazer", cat: "Jackets", tags: ["jackets", "new"],
-      imgs: ["g-fringe.jpg"], small: true,
-      desc: "Gold-beige textured blazer with fringe along the sleeves and hem. Stand collar, nipped waist. Over cream tailored shorts.",
-      details: ["Textured weave", "Fringe detail", "Stand collar"],
-      size: "s", col: "7 / 10" },
-    { ref: "NB-10", name: "Layered Plaid Skirt", cat: "Skirts", tags: ["sets"],
-      imgs: ["g-skirt.jpg"], contain: [0], small: true,
-      desc: "Handkerchief skirt in two layers: open mesh over brown plaid, on a studded waistband with a wide buckled belt.",
-      details: ["Mesh over plaid", "Asymmetric hem", "Buckled belt"],
-      size: "s", col: "10 / 13" }
-  ];
-  const byRef = Object.fromEntries(pieces.map(p => [p.ref, p]));
+const PHONE = "96170933665";
+let viewerOpen = false;
 
-  /* ---------- grid ---------- */
-  const grid = document.getElementById("grid");
-  grid.innerHTML = pieces.map(p => `
-    <article class="card card--${p.size}" data-ref="${p.ref}" data-tags="${p.tags.join(" ")}"
-      style="grid-column:${p.col};${p.mt ? `margin-top:${p.mt}` : ""}" tabindex="0">
-      <div class="card__img">
-        <span class="card__ref">${p.ref}</span>
-        ${p.imgs.map((src, i) => `<img src="img/${src}" alt="${p.name}" loading="lazy" class="${(p.contain || []).includes(i) && !p.small ? "contain" : ""}">`).join("")}
-      </div>
-      <div class="card__meta">
-        <div>
-          <h3 class="card__name">${p.name}</h3>
-          <span class="card__more">Discover</span>
-        </div>
-        <span class="card__cat">${p.cat}</span>
-      </div>
-    </article>`).join("");
+/* ---------- fleet (placeholder family cars, swap for the real ones) ---------- */
+const cars = [
+  { id: "prado", make: "Toyota", model: "Land Cruiser Prado", type: "suv", tags: ["7", "suv"], seats: 7, bags: 4, gear: "Auto", fuel: "Petrol", paint: "#E9E7E1", colors: ["#E9E7E1", "#151515", "#6B6F73", "#2F3B2E"], badge: "Popular" },
+  { id: "carnival", make: "Kia", model: "Carnival", type: "van", tags: ["7", "van"], seats: 8, bags: 5, gear: "Auto", fuel: "Petrol", paint: "#1F2328", colors: ["#1F2328", "#E9E7E1", "#7C8086", "#3A2A22"], badge: "8 seats" },
+  { id: "santafe", make: "Hyundai", model: "Santa Fe", type: "suv", tags: ["7", "suv"], seats: 7, bags: 3, gear: "Auto", fuel: "Petrol", paint: "#3B4651", colors: ["#3B4651", "#E9E7E1", "#151515", "#8A6E4B"] },
+  { id: "rav4", make: "Toyota", model: "RAV4 Hybrid", type: "suv", tags: ["suv", "hybrid"], seats: 5, bags: 3, gear: "Auto", fuel: "Hybrid", paint: "#8A9099", colors: ["#8A9099", "#E9E7E1", "#151515", "#A3352C"], badge: "Hybrid" },
+  { id: "patrol", make: "Nissan", model: "Patrol", type: "suv", tags: ["7", "suv"], seats: 8, bags: 5, gear: "Auto", fuel: "Petrol", paint: "#151515", colors: ["#151515", "#E9E7E1", "#5A5F57", "#B9B4A8"] },
+  { id: "sportage", make: "Kia", model: "Sportage", type: "suv", tags: ["suv"], seats: 5, bags: 3, gear: "Auto", fuel: "Petrol", paint: "#5B6B5A", colors: ["#5B6B5A", "#E9E7E1", "#151515", "#2E4A6B"] }
+];
 
-  // counts in category list
-  document.querySelectorAll(".cats__list a").forEach(a => {
-    const n = pieces.filter(p => p.tags.includes(a.dataset.filter)).length;
-    a.querySelector(".c").textContent = String(n).padStart(2, "0");
-  });
+// side profiles, drawn in the car's colour
+const art = {
+  suv: `<svg viewBox="0 0 320 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 72V56l18-6 30-22c6-4 12-6 20-6h96c8 0 14 2 20 7l26 21 52 6c10 1 18 8 18 18v4H14z" fill="currentColor" fill-opacity=".12"/>
+    <path d="M70 50l18-20h66v20zM164 30h30l24 20h-54z"/><path d="M14 78h292"/>
+    <circle cx="74" cy="78" r="15" fill="#121212"/><circle cx="74" cy="78" r="6"/><circle cx="248" cy="78" r="15" fill="#121212"/><circle cx="248" cy="78" r="6"/></svg>`,
+  van: `<svg viewBox="0 0 320 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 72V54l26-6 26-24c5-4 11-6 18-6h150c12 0 20 6 26 14l22 30c6 1 10 6 10 12v4H14z" fill="currentColor" fill-opacity=".12"/>
+    <path d="M72 46l20-20h52v20zM154 26h58v20h-58zM222 26h14l18 20h-32z"/><path d="M14 78h292"/>
+    <circle cx="74" cy="78" r="15" fill="#121212"/><circle cx="74" cy="78" r="6"/><circle cx="252" cy="78" r="15" fill="#121212"/><circle cx="252" cy="78" r="6"/></svg>`
+};
 
-  const filterBtns = document.querySelectorAll(".coll__filters button");
-  function applyFilter(f) {
-    filterBtns.forEach(b => b.classList.toggle("is-on", b.dataset.f === f));
-    grid.classList.toggle("flat", f !== "all");
-    grid.querySelectorAll(".card").forEach((c, i) => {
-      const show = f === "all" || c.dataset.tags.split(" ").includes(f);
-      c.classList.toggle("hide", !show);
-      if (show && !reduced) {
-        c.classList.add("enter");
-        setTimeout(() => c.classList.remove("enter"), 30 + i * 50);
-      }
-    });
+const grid = document.getElementById("grid");
+grid.innerHTML = cars.map(c => `
+  <article class="card" data-id="${c.id}" data-tags="${c.tags.join(" ")}" tabindex="0" style="--paint:${c.paint === "#151515" || c.paint === "#1F2328" ? "#9a9a96" : c.paint}">
+    <div class="card__top"><span class="card__make">${c.make}</span>${c.badge ? `<span class="card__tag">${c.badge}</span>` : ""}</div>
+    <h3 class="card__model">${c.model}</h3>
+    <div class="card__art">${art[c.type]}</div>
+    <ul class="specs">
+      <li><b>${c.seats}</b>Seats</li><li><b>${c.bags}</b>Bags</li><li><b>${c.gear}</b>Gear</li><li><b>${c.fuel}</b>Fuel</li>
+    </ul>
+    <div class="card__open"><span>View in 3D</span><i>360°</i></div>
+  </article>`).join("");
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
+  const f = b.dataset.f;
+  grid.querySelectorAll(".card").forEach(c => c.classList.toggle("hide", f !== "all" && !c.dataset.tags.split(" ").includes(f)));
+}));
+
+/* ---------- booking via WhatsApp ---------- */
+const sel = document.getElementById("carSelect");
+sel.innerHTML = cars.map(c => `<option value="${c.id}">${c.make} ${c.model} (${c.seats} seats)</option>`).join("");
+document.getElementById("bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const car = cars.find(c => c.id === f.get("car"));
+  const msg = [
+    "Hello Car Check, I'd like to rent a car.",
+    `Car: ${car.make} ${car.model}`,
+    `From: ${f.get("from")}  To: ${f.get("to")}`,
+    f.get("place") ? `Pick-up: ${f.get("place")}` : "",
+    f.get("name") ? `Name: ${f.get("name")}` : ""
+  ].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+/* ---------- 3D: shared model loading ---------- */
+const draco = new DRACOLoader();
+draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/");
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+let gltfPromise = null;
+const getCar = () => gltfPromise ||= loader.loadAsync("models/ferrari.glb");
+const aoTex = new THREE.TextureLoader().load("models/ferrari_ao.png");
+
+function buildCar(gltf, paint) {
+  const car = gltf.scene.children[0].clone(true);
+  const body = new THREE.MeshPhysicalMaterial({ color: paint, metalness: 0.9, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 });
+  const details = new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 1, roughness: 0.35 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.25, roughness: 0, transmission: 1 });
+  car.getObjectByName("body").material = body;
+  ["rim_fl", "rim_fr", "rim_rr", "rim_rl", "trim"].forEach(n => { const o = car.getObjectByName(n); if (o) o.material = details; });
+  car.getObjectByName("glass").material = glass;
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.655 * 4, 1.3 * 4),
+    new THREE.MeshBasicMaterial({ map: aoTex, blending: THREE.MultiplyBlending, toneMapped: false, transparent: true })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.renderOrder = 2;
+  car.add(shadow);
+  return { car, body };
+}
+
+function makeStage(canvas, { bg = 0x0a0a0a, grid = true } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(bg);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.fog = new THREE.Fog(bg, 10, 17);
+  if (grid) {
+    const g = new THREE.GridHelper(40, 60, 0x3a3a3a, 0x1c1c1c);
+    g.material.opacity = 0.6; g.material.transparent = true; g.material.depthWrite = false;
+    scene.add(g);
   }
-  filterBtns.forEach(b => b.addEventListener("click", () => applyFilter(b.dataset.f)));
+  // thin yellow ring on the floor, like a turntable
+  const ring = new THREE.Mesh(new THREE.RingGeometry(3.05, 3.1, 128), new THREE.MeshBasicMaterial({ color: 0xF5C400, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002;
+  scene.add(ring);
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.target.set(0, 0.5, 0);
+  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.minPolarAngle = Math.PI * 0.2;
+  return { renderer, scene, camera, controls };
+}
 
-  /* ---------- panel ---------- */
-  const panel = document.getElementById("panel");
-  const $ = id => document.getElementById(id);
-  let lastFocus = null;
+function fit(stage, canvas, offsetX = 0) {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  stage.renderer.setSize(w, h, false);
+  stage.camera.aspect = w / h;
+  stage.camera.fov = w / h < 1 ? 48 : w / h < 1.3 ? 42 : 36;
+  if (offsetX) stage.camera.setViewOffset(w, h, -w * offsetX, 0, w, h); else stage.camera.clearViewOffset();
+  stage.camera.updateProjectionMatrix();
+}
 
-  function openPiece(ref) {
-    const p = byRef[ref];
-    if (!p) return;
-    lastFocus = document.activeElement;
-    $("p-ref").textContent = `${p.ref}  /  Fall Winter 2026`;
-    $("p-ref2").textContent = p.ref;
-    $("p-name").textContent = p.name;
-    $("p-cat").textContent = p.cat;
-    $("p-desc").textContent = p.desc;
-    $("p-details").innerHTML = p.details.map(d => `<li>${d}</li>`).join("");
-    $("p-media").innerHTML = p.imgs.map((src, i) => {
-      const cls = p.small ? "small" : (p.contain || []).includes(i) ? "contain" : "";
-      return `<img src="img/${src}" alt="${p.name}" class="${cls}">`;
-    }).join("");
-    $("p-media").scrollTop = 0;
-    $("p-wa").href = WA;
-    panel.classList.add("open");
-    dock.classList.remove("on");
-    panel.setAttribute("aria-hidden", "false");
-    document.body.classList.add("is-locked");
-    setTimeout(() => panel.querySelector(".panel__close").focus(), 400);
-  }
-  function closePiece() {
-    panel.classList.remove("open");
-    panel.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("is-locked");
-    if (lastFocus) lastFocus.focus({ preventScroll: true });
-  }
-  panel.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closePiece));
-  addEventListener("keydown", e => {
-    if (e.key === "Escape" && panel.classList.contains("open")) closePiece();
-    if (e.key === "Enter" && e.target.classList?.contains("card")) openPiece(e.target.dataset.ref);
-  });
-  grid.addEventListener("click", e => {
-    const c = e.target.closest(".card");
-    if (c) openPiece(c.dataset.ref);
-  });
-  document.querySelectorAll("[data-open]").forEach(el =>
-    el.addEventListener("click", () => openPiece(el.dataset.open)));
+/* ---------- hero: luxury car on a turntable ---------- */
+const heroCanvas = document.getElementById("hero3d");
+const hero = makeStage(heroCanvas);
+hero.camera.position.set(5.2, 1.6, -5.4);
+hero.controls.enableZoom = false;
+hero.controls.autoRotate = true;
+hero.controls.autoRotateSpeed = 1.6;
+const heroOffset = () => (innerWidth > 720 ? 0.17 : 0);
+fit(hero, heroCanvas, heroOffset());
+addEventListener("resize", () => fit(hero, heroCanvas, heroOffset()));
 
-  /* ---------- mobile menu ---------- */
-  const menuBtn = $("menuBtn");
-  const menu = $("menu");
-  function setMenu(open) {
-    document.body.classList.toggle("menu-open", open);
-    document.body.classList.toggle("is-locked", open);
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-hidden", String(!open));
-  }
-  menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+let heroVisible = true;
+new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(heroCanvas);
 
-  /* ---------- smooth anchors ---------- */
-  document.querySelectorAll("[data-link], .cats__list a").forEach(a => {
-    a.addEventListener("click", e => {
-      const id = a.getAttribute("href");
-      if (!id || !id.startsWith("#")) return;
-      e.preventDefault();
-      setMenu(false);
-      if (a.dataset.filter) applyFilter(a.dataset.filter);
-      const t = id === "#top" ? document.body : document.querySelector(id);
-      if (t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    });
-  });
-
-  /* ---------- loader ---------- */
-  const count = document.querySelector(".loader__count");
-  const imgs = [...document.querySelectorAll(".hero img")];
-  let done = 0;
-  const tick = () => {
-    done++;
-    count.textContent = String(Math.round((done / imgs.length) * 100)).padStart(2, "0");
-  };
-  const loads = imgs.map(img => img.complete ? Promise.resolve(tick()) :
-    new Promise(r => { img.onload = img.onerror = () => { tick(); r(); }; }));
-  const fontsReady = (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]) : Promise.resolve())
-    .then(() => document.body.classList.add("fonts-ok"));
-  const minWait = fontsReady.then(() => new Promise(r => setTimeout(r, reduced ? 0 : 2200)));
-  Promise.all([Promise.all(loads), minWait]).then(() => {
-    count.textContent = "100";
-    document.body.classList.remove("is-loading");
-    document.body.classList.add("is-loaded");
-  });
-
-  /* ---------- clock ---------- */
-  const clock = $("clock");
-  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Beirut" });
-  const clock2 = document.querySelector(".clock2");
-  const setClock = () => { clock.textContent = clock2.textContent = fmt.format(new Date()); };
-  setClock(); setInterval(setClock, 20000);
-  $("year").textContent = new Date().getFullYear();
-
-  /* ---------- reveal ---------- */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-  // intro text: word by word as you scroll
-  const rt = document.querySelector(".reveal-text");
-  if (rt) {
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
-            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
-            const s = document.createElement("span"); s.className = "wd"; s.textContent = part; frag.appendChild(s);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(rt);
-  }
-  const words = rt ? [...rt.querySelectorAll(".wd")] : [];
-
-  /* ---------- scroll-driven bits ---------- */
-  const look = document.querySelector(".look");
-  const track = document.querySelector(".look__track");
-  const intro = document.querySelector(".look__intro");
-
-  const head = document.querySelector(".head");
-  const dock = $("dock");
-  const order = $("order");
-  let lastY = scrollY;
-
-  function onScroll() {
-    const vh = innerHeight;
-    const y = scrollY;
-
-    head.classList.toggle("solid", y > 20);
-    head.classList.toggle("up", innerWidth <= 720 && y > lastY && y > 120 && !document.body.classList.contains("menu-open"));
-    if (innerWidth <= 720) {
-      const oTop = order.getBoundingClientRect().top;
-      dock.classList.toggle("on", y > vh * 0.8 && oTop > vh * 0.6 && !panel.classList.contains("open"));
-    }
-    lastY = y;
-
-    if (words.length) {
-      const r = rt.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      const lit = Math.floor(p * words.length * 1.15);
-      words.forEach((w, i) => w.classList.toggle("on", i < lit));
-    }
-
-    if (innerWidth > 720) {
-      const r = look.getBoundingClientRect();
-      const total = look.offsetHeight - vh;
-      const p = Math.min(1, Math.max(0, -r.top / total));
-      const max = Math.max(0, track.scrollWidth - innerWidth);
-      track.style.transform = `translate3d(${-p * max}px,0,0)`;
-    }
-
-  }
-  // lookbook intro: inside the moving track on desktop, above it on phones
-  const sticky = document.querySelector(".look__sticky");
-  function placeIntro() {
-    if (innerWidth > 720) { if (intro.parentElement !== track) track.prepend(intro); }
-    else { if (intro.parentElement !== sticky) sticky.prepend(intro); track.style.transform = ""; }
-  }
-  placeIntro();
-  addEventListener("resize", placeIntro);
-
-  // ticker: fill the width, constant calm speed
-  const tk = document.querySelector(".ticker__track");
-  function buildTicker() {
-    if (!tk.dataset.base) tk.dataset.base = tk.innerHTML;
-    const base = tk.dataset.base;
-    tk.innerHTML = base;
-    let set = base;
-    while (tk.scrollWidth < innerWidth + 200) { set += base; tk.innerHTML = set; }
-    const half = tk.scrollWidth;
-    tk.innerHTML = set + set;
-    tk.style.animationDuration = (half / 45) + "s";
-  }
-  document.fonts ? document.fonts.ready.then(buildTicker) : buildTicker();
-  addEventListener("resize", buildTicker);
-
-  let ticking = false;
-  addEventListener("scroll", () => {
-    if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
-  }, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
-
-  /* ---------- pointer: cursor + category preview ---------- */
-  if (fine) {
-    const cur = document.querySelector(".cursor");
-    const prev = document.querySelector(".cats__preview");
-    let x = 0, y = 0, cx = 0, cy = 0, px = 0, py = 0;
-    addEventListener("mousemove", e => { x = e.clientX; y = e.clientY; });
-    const loop = () => {
-      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
-      px += (x - px) * 0.1; py += (y - py) * 0.1;
-      cur.style.translate = `${cx}px ${cy}px`;
-      prev.style.left = (innerWidth * 0.74) + "px"; prev.style.top = py + "px";
-      requestAnimationFrame(loop);
-    };
-    loop();
-
-    document.addEventListener("mouseover", e => {
-      const hit = e.target.closest(".card, .look__item");
-      cur.classList.toggle("on", !!hit);
-    });
-
-    document.querySelectorAll(".cats__list a").forEach(a => {
-      a.addEventListener("mouseenter", () => {
-        prev.classList.add("on");
-        prev.querySelectorAll("img").forEach(i => i.classList.toggle("on", i.dataset.for === a.dataset.filter));
-      });
-      a.addEventListener("mouseleave", () => prev.classList.remove("on"));
-    });
-  }
+getCar().then(gltf => {
+  const { car } = buildCar(gltf, 0xF5C400);
+  hero.scene.add(car);
+});
+(function heroLoop() {
+  requestAnimationFrame(heroLoop);
+  if (!heroVisible || viewerOpen) return;
+  hero.controls.update();
+  hero.renderer.render(hero.scene, hero.camera);
 })();
+
+/* ---------- 3D viewer on card click ---------- */
+const viewer = document.getElementById("viewer");
+const vCanvas = document.getElementById("viewer3d");
+const vLoad = document.getElementById("vLoad");
+let vStage = null, vCar = null, vBody = null;
+
+function ensureViewer() {
+  if (vStage) return;
+  vStage = makeStage(vCanvas, { bg: 0x111111 });
+  vStage.camera.position.set(-5.4, 1.8, 5.6);
+  vStage.controls.autoRotate = true;
+  vStage.controls.autoRotateSpeed = 0.9;
+  vStage.controls.minDistance = 4.2;
+  vStage.controls.maxDistance = 11;
+  vStage.controls.addEventListener("start", () => { vStage.controls.autoRotate = false; });
+  addEventListener("resize", () => viewerOpen && fit(vStage, vCanvas));
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!viewerOpen) return;
+    vStage.controls.update();
+    vStage.renderer.render(vStage.scene, vStage.camera);
+  })();
+}
+
+function openCar(id) {
+  const c = cars.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById("v-make").textContent = c.make;
+  document.getElementById("v-name").textContent = c.model;
+  document.getElementById("v-specs").innerHTML =
+    `<li><b>${c.seats}</b>Seats</li><li><b>${c.bags}</b>Bags</li><li><b>${c.gear}</b>Gearbox</li><li><b>${c.fuel}</b>Fuel</li>`;
+  const sw = document.getElementById("v-sw");
+  sw.innerHTML = c.colors.map((col, i) => `<button style="--c:${col}" data-c="${col}" class="${i ? "" : "on"}" aria-label="Colour ${col}"></button>`).join("");
+  sw.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    sw.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    if (vBody) vBody.color.set(b.dataset.c);
+  }));
+  document.getElementById("v-book").onclick = () => { closeViewer(); sel.value = c.id; };
+
+  viewer.classList.add("open");
+  viewer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("locked");
+  viewerOpen = true;
+  ensureViewer();
+  requestAnimationFrame(() => fit(vStage, vCanvas));
+  vStage.controls.autoRotate = true;
+  vLoad.classList.remove("done");
+  getCar().then(gltf => {
+    if (vCar) vStage.scene.remove(vCar);
+    const built = buildCar(gltf, c.colors[0]);
+    vCar = built.car; vBody = built.body;
+    vStage.scene.add(vCar);
+    vLoad.classList.add("done");
+  });
+}
+function closeViewer() {
+  viewer.classList.remove("open");
+  viewer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+  viewerOpen = false;
+}
+grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openCar(c.dataset.id); });
+grid.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("card")) openCar(e.target.dataset.id); });
+document.getElementById("vClose").addEventListener("click", closeViewer);
+viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && viewerOpen) closeViewer(); });
