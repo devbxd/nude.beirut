@@ -93,28 +93,41 @@
     var full = $('#cartFull');
     var totalEl = $('#cartTotal');
 
+    var counterCans = $('#counterCans');
+    var d = new Date();
+    var pad = function (x) { return (x < 10 ? '0' : '') + x; };
+    $('#rcDate').textContent = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + '  ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+
     var renderCart = function () {
       var c = read();
       var n = count(c);
       empty.hidden = n > 0;
       full.hidden = n === 0;
       list.innerHTML = '';
+      counterCans.innerHTML = '';
       ORDER.forEach(function (k) {
         if (!c[k]) return;
         var p = PRODUCTS[k];
         var li = document.createElement('li');
-        li.className = 'line line--' + k;
+        li.className = 'rc__item';
         li.innerHTML =
-          '<a class="line__pic" href="products.html#' + k + '"><img src="' + p.img + '" alt=""></a>' +
-          '<div class="line__name"><a href="products.html#' + k + '">' + p.name + '</a><span>600 ml · ' + usd(PRICE) + '</span></div>' +
-          '<div class="line__qty"><button type="button" data-d="-1" aria-label="One less">−</button><output>' + c[k] + '</output><button type="button" data-d="1" aria-label="One more">+</button></div>' +
-          '<div class="line__sum">' + usd(c[k] * PRICE) + '</div>' +
-          '<button type="button" class="line__rm">Remove</button>';
+          '<p class="rc__line"><span>' + p.name.toUpperCase() + ' 600ML</span><i></i><b>' + usd(c[k] * PRICE) + '</b></p>' +
+          '<p class="rc__ctl"><button type="button" data-d="-1" aria-label="One less">[-]</button>' +
+          '<span>' + c[k] + ' x ' + usd(PRICE) + '</span>' +
+          '<button type="button" data-d="1" aria-label="One more">[+]</button>' +
+          '<button type="button" class="rc__rm">remove</button></p>';
         $$('[data-d]', li).forEach(function (b) {
           b.addEventListener('click', function () { set(k, (read()[k] || 0) + parseInt(b.dataset.d, 10)); renderCart(); });
         });
-        $('.line__rm', li).addEventListener('click', function () { set(k, 0); renderCart(); });
+        $('.rc__rm', li).addEventListener('click', function () { set(k, 0); renderCart(); });
         list.appendChild(li);
+        for (var i = 0; i < Math.min(c[k], 6); i++) {
+          var im = document.createElement('img');
+          im.src = p.img;
+          im.alt = '';
+          im.className = 'counter__can counter__can--' + k;
+          counterCans.appendChild(im);
+        }
       });
       totalEl.textContent = usd(n * PRICE);
     };

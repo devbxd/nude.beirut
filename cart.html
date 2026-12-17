@@ -9,10 +9,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-cart">
 
 <header class="top top--solid">
   <a class="top__brand" href="index.html">DAX</a>
@@ -24,32 +24,43 @@
   </nav>
 </header>
 
-<main class="page">
-  <div class="page__head">
-    <h1 class="page__title">Cart</h1>
+<main class="till">
+  <div class="counter" id="counter" aria-hidden="true">
+    <div class="counter__cans" id="counterCans"></div>
+    <div class="counter__top"></div>
   </div>
 
-  <p class="cart__sent" id="cartSent" hidden>Order sent on WhatsApp. We call you back to confirm delivery.<span lang="ar" dir="rtl">تم إرسال الطلب، سنتصل بك لتأكيد التوصيل.</span></p>
+  <div class="receipt">
+    <p class="rc__brand">DAX</p>
+    <p class="rc__center">ODOR ELIMINATOR · 600 ML<br><span lang="ar" dir="rtl">مزيل الروائح</span></p>
+    <p class="rc__split"><span id="rcDate"></span><span>ORDER</span></p>
+    <p class="rc__rule"></p>
 
-  <div class="cart__empty" id="cartEmpty" hidden>
-    <p>Your cart is empty.</p>
-    <a href="products.html">See the products</a>
-  </div>
+    <p class="rc__sent" id="cartSent" hidden>ORDER SENT ON WHATSAPP.<br>WE CALL YOU BACK TO CONFIRM.<br><span lang="ar" dir="rtl">تم إرسال الطلب، سنتصل بك</span></p>
 
-  <div class="cart" id="cartFull" hidden>
-    <ul class="cart__list" id="cartList"></ul>
-    <p class="cart__total"><span>Total</span><b id="cartTotal">$0</b></p>
+    <div class="rc__empty" id="cartEmpty" hidden>
+      <p>NOTHING HERE YET.</p>
+      <a href="products.html">&gt; PICK A CAN</a>
+    </div>
 
-    <form class="slip" id="checkout" novalidate>
-      <p class="slip__sum">Your details</p>
-      <label class="slip__line"><span>Name</span><input name="name" autocomplete="name" required></label>
-      <label class="slip__line"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-      <label class="slip__line"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label class="slip__line"><span>Address</span><input name="address" autocomplete="street-address" placeholder="if you want it delivered"></label>
-      <p class="order__err" id="checkoutErr" role="alert"></p>
-      <button class="slip__send" type="submit">Send the order on WhatsApp</button>
-      <p class="slip__after">We call you back to confirm.<span lang="ar" dir="rtl">نتصل بك لتأكيد الطلب</span></p>
-    </form>
+    <div id="cartFull" hidden>
+      <ul class="rc__items" id="cartList"></ul>
+      <p class="rc__rule"></p>
+      <p class="rc__line rc__line--total"><span>TOTAL</span><i></i><b id="cartTotal">$0</b></p>
+      <p class="rc__rule"></p>
+
+      <form id="checkout" novalidate>
+        <p class="rc__label">DELIVER TO</p>
+        <label class="slip__line rc__field"><span>NAME</span><input name="name" autocomplete="name" required></label>
+        <label class="slip__line rc__field"><span>EMAIL</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <label class="slip__line rc__field"><span>PHONE</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="slip__line rc__field"><span>ADDRESS</span><input name="address" autocomplete="street-address"></label>
+        <p class="order__err rc__err" id="checkoutErr" role="alert"></p>
+        <button class="rc__send" type="submit">SEND ORDER ON WHATSAPP</button>
+      </form>
+    </div>
+
+    <p class="rc__center rc__thanks">WE CALL YOU BACK TO CONFIRM<br><span lang="ar" dir="rtl">شكراً</span><br>THANK YOU</p>
   </div>
 </main>
 
