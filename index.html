@@ -12,16 +12,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-home">
 
 <header class="top">
-  <a class="top__brand" href="#">DAX</a>
+  <a class="top__brand" href="index.html">DAX</a>
   <nav class="top__nav">
-    <a href="#range">The range</a>
-    <a href="#rooms">Where</a>
-    <a href="#use">How</a>
+    <a href="index.html" class="top__home" aria-current="page">Home</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="top__cart">Cart <span class="cart-n">0</span></a>
   </nav>
-  <a class="top__order" href="#order">Order</a>
 </header>
 
 <main>
@@ -37,7 +37,7 @@
       </video>
     </div>
     <p class="hero__ar" lang="ar" dir="rtl">مزيل الروائح</p>
-    <p class="hero__lead">Smoke, cooking, bathroom.<br>Spray it, and the room is back to clean air.</p>
+    <p class="hero__lead">Smoke, cooking, bathroom.<br>Spray it, and the room is back to clean air.<a class="hero__shop" href="products.html">Shop the three colors</a></p>
   </section>
 
   <section class="range" id="range">
@@ -58,22 +58,22 @@
           <h2>Green</h2>
           <p class="range__claim">Clean fresh air</p>
           <p class="range__claim-ar" lang="ar" dir="rtl">هواء منعش ونظيف</p>
-          <p class="range__claim-ar" lang="ar" dir="rtl">هواء منعش ونظيف</p>
           <p class="range__price">$9 · 600 ml</p>
+          <div class="range__act"><button type="button" class="buy" data-add="green">Add to cart</button><a href="products.html#green">See all products</a></div>
         </div>
         <div class="range__text" data-i="1">
           <h2>Pink</h2>
           <p class="range__claim">Long lasting freshness</p>
           <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
-          <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
           <p class="range__price">$9 · 600 ml</p>
+          <div class="range__act"><button type="button" class="buy" data-add="pink">Add to cart</button><a href="products.html#pink">See all products</a></div>
         </div>
         <div class="range__text" data-i="2">
           <h2>Blue</h2>
           <p class="range__claim">Long lasting freshness</p>
           <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
-          <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
           <p class="range__price">$9 · 600 ml</p>
+          <div class="range__act"><button type="button" class="buy" data-add="blue">Add to cart</button><a href="products.html#blue">See all products</a></div>
         </div>
       </div>
     </div>
@@ -127,41 +127,8 @@
     </div>
   </section>
 
-  <section class="order" id="order">
-    <form id="orderForm" novalidate>
-      <p class="order__intro">Tap a can to add it.<span lang="ar" dir="rtl">اضغط على العبوة لإضافتها</span></p>
-      <div class="shelf">
-        <div class="shelf__slot" data-k="Green">
-          <button type="button" class="shelf__can" aria-label="Add one green can"><img src="img/green.png" alt="" width="298" height="1082"></button>
-          <div class="shelf__label"><span>Green<i>$9</i></span><output name="Green">0</output></div>
-          <button type="button" class="shelf__less" aria-label="Remove one green can">remove one</button>
-        </div>
-        <div class="shelf__slot" data-k="Pink">
-          <button type="button" class="shelf__can" aria-label="Add one pink can"><img src="img/pink.png" alt="" width="222" height="884"></button>
-          <div class="shelf__label"><span>Pink<i>$9</i></span><output name="Pink">0</output></div>
-          <button type="button" class="shelf__less" aria-label="Remove one pink can">remove one</button>
-        </div>
-        <div class="shelf__slot" data-k="Blue">
-          <button type="button" class="shelf__can" aria-label="Add one blue can"><img src="img/blue.png" alt="" width="237" height="863"></button>
-          <div class="shelf__label"><span>Blue<i>$9</i></span><output name="Blue">0</output></div>
-          <button type="button" class="shelf__less" aria-label="Remove one blue can">remove one</button>
-        </div>
-      </div>
-      <div class="slip">
-        <p class="slip__sum" id="orderSum">Nothing yet.</p>
-        <label class="slip__line"><span>Name</span><input name="name" autocomplete="name" required></label>
-        <label class="slip__line"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-        <label class="slip__line"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-        <label class="slip__line"><span>Address</span><input name="address" autocomplete="street-address" placeholder="if you want it delivered"></label>
-        <p class="order__err" id="orderErr" role="alert"></p>
-        <button class="slip__send" type="submit">Send the order on WhatsApp</button>
-        <p class="slip__after">We call you back to confirm.<span lang="ar" dir="rtl">نتصل بك لتأكيد الطلب</span></p>
-      </div>
-    </form>
-  </section>
-
   <section class="outro">
-    <p class="outro__big">Value<br>for money.</p>
+    <div class="outro__left"><p class="outro__big">Value<br>for money.</p><a class="outro__shop" href="products.html">$9 a can. Shop now</a></div>
     <div class="outro__cans">
       <img src="img/pink.png" alt="" width="222" height="884">
       <img src="img/green.png" alt="" width="298" height="1082">
@@ -172,13 +139,20 @@
 </main>
 
 <footer class="foot">
-  <span>DAX Odor Eliminator</span>
-  <span lang="ar" dir="rtl">مزيل الروائح</span>
-  <span>600 ml</span>
-  <span>Room photos: Pexels</span>
-  <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+  <div class="foot__nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart</a>
+  </div>
+  <div class="foot__meta">
+    <span>DAX Odor Eliminator · <span lang="ar" dir="rtl">مزيل الروائح</span></span>
+    <span>Room photos: Pexels</span>
+    <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+  </div>
 </footer>
 
+<script src="js/site.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

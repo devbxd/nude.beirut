@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · DAX Odor Eliminator</title>
+<meta name="description" content="Contact DAX by WhatsApp or phone.">
+<meta name="theme-color" content="#F3F1EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top top--solid">
+  <a class="top__brand" href="index.html">DAX</a>
+  <nav class="top__nav">
+    <a href="index.html" class="top__home">Home</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+    <a href="cart.html" class="top__cart">Cart <span class="cart-n">0</span></a>
+  </nav>
+</header>
+
+<main class="page contact">
+  <div class="page__head">
+    <h1 class="page__title">Contact</h1>
+    <p class="page__sub">A question, a big order for a shop or an office: write to us.<span lang="ar" dir="rtl">تواصل معنا</span></p>
+  </div>
+
+  <div class="contact__grid">
+    <div class="contact__ways">
+      <a class="contact__way" href="https://wa.me/96170008455" target="_blank" rel="noopener"><span>WhatsApp</span><b>+961 70 008 455</b></a>
+      <a class="contact__way" href="tel:+96170008455"><span>Call</span><b>+961 70 008 455</b></a>
+    </div>
+
+    <form class="slip contact__form" id="contactForm" novalidate>
+      <label class="slip__line"><span>Name</span><input name="name" autocomplete="name" required></label>
+      <label class="slip__line"><span>Phone or email</span><input name="reach" autocomplete="tel" required></label>
+      <label class="slip__line slip__line--area"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+      <p class="order__err" id="contactErr" role="alert"></p>
+      <button class="slip__send" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart</a>
+  </div>
+  <div class="foot__meta">
+    <span>DAX Odor Eliminator · <span lang="ar" dir="rtl">مزيل الروائح</span></span>
+    <span>Room photos: Pexels</span>
+    <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
