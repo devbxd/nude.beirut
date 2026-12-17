@@ -347,3 +347,5 @@ ol{list-style:none;padding:0}
 }
 
 .foot__credit{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
+.range__price{margin-top:14px; font-size:clamp(16px,1.4vw,19px); font-weight:600}
+.shelf__label span i{display:block; font-style:normal; font-size:13px; color:var(--mute)}

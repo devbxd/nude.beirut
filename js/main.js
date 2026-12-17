@@ -2,6 +2,8 @@
   'use strict';
 
   var ORDER_TO = '96170008455'; // owner's WhatsApp, receives every order
+  var PRICE = 9;                 // USD per can, same for the three colors
+  function usd(n) { return '$' + n; }
 
   /* ---------- light on the cans ---------- */
   function addShine(wrap, img) {
@@ -79,7 +81,8 @@
       s.classList.toggle('has', v > 0);
       if (v > 0) bits.push(v + ' ' + s.dataset.k.toLowerCase());
     });
-    sum.textContent = bits.length ? 'Your order: ' + bits.join(', ') + '.' : 'Nothing yet.';
+    var n = 0; form.querySelectorAll('.shelf__slot output').forEach(function (o) { n += parseInt(o.value, 10); });
+    sum.textContent = bits.length ? 'Your order: ' + bits.join(', ') + '. Total ' + usd(n * PRICE) + '.' : 'Nothing yet.';
   }
   form.querySelectorAll('.shelf__slot').forEach(function (s) {
     var out = s.querySelector('output');
@@ -120,7 +123,7 @@
     err.textContent = '';
 
     var msg = 'New order - DAX Odor Eliminator 600 ml\n\n' +
-      lines.join('\n') + '\nTotal: ' + count + ' can' + (count > 1 ? 's' : '') + '\n\n' +
+      lines.join('\n') + '\nTotal: ' + count + ' can' + (count > 1 ? 's' : '') + ' x ' + usd(PRICE) + ' = ' + usd(count * PRICE) + '\n\n' +
       'Name: ' + f.name.value.trim() + '\n' +
       'Email: ' + f.email.value.trim() + '\n' +
       'Phone: ' + f.phone.value.trim() +
