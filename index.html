@@ -32,11 +32,9 @@
       <span class="hero__l2">Eliminator</span>
     </h1>
     <div class="hero__stage">
-      <canvas class="mist" id="mist"></canvas>
-      <button class="can can--hero" id="heroCan" type="button" aria-label="Spray">
-        <img src="img/green.png" alt="DAX Odor Eliminator, green can, 600 ml" width="298" height="1082">
-      </button>
-      <span class="hero__hint">tap the can</span>
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-label="The green DAX Odor Eliminator can spraying a fine mist">
+        <source src="video/hero.mp4" type="video/mp4">
+      </video>
     </div>
     <p class="hero__ar" lang="ar" dir="rtl">مزيل الروائح</p>
     <p class="hero__lead">Smoke, cooking, bathroom.<br>Spray it, and the room is back to clean air.</p>
@@ -76,43 +74,50 @@
   </section>
 
   <section class="rooms" id="rooms">
-    <ol class="rooms__list">
-      <li>
-        <span class="rooms__n">01</span>
+    <figure class="room">
+      <img class="room__photo" src="img/room-smoke.jpg" alt="" loading="lazy">
+      <figcaption class="room__text">
         <h3>Smoke</h3>
         <p>Cigarette smoke that stays in the curtains, the sofa, the car.</p>
-        <span class="rooms__ar" lang="ar" dir="rtl">الدخان</span>
-      </li>
-      <li>
-        <span class="rooms__n">02</span>
+        <p lang="ar" dir="rtl">الدخان</p>
+      </figcaption>
+      <img class="room__can" src="img/green.png" alt="" loading="lazy">
+    </figure>
+    <figure class="room">
+      <img class="room__photo" src="img/room-kitchen.jpg" alt="" loading="lazy">
+      <figcaption class="room__text">
         <h3>Kitchen</h3>
         <p>Frying, fish, garlic. The smell that is still there the next morning.</p>
-        <span class="rooms__ar" lang="ar" dir="rtl">المطبخ</span>
-      </li>
-      <li>
-        <span class="rooms__n">03</span>
+        <p lang="ar" dir="rtl">روائح الطبخ</p>
+      </figcaption>
+      <img class="room__can" src="img/pink.png" alt="" loading="lazy">
+    </figure>
+    <figure class="room">
+      <img class="room__photo" src="img/room-bath.jpg" alt="" loading="lazy">
+      <figcaption class="room__text">
         <h3>Bathroom</h3>
         <p>Before guests arrive, or right after you leave it.</p>
-        <span class="rooms__ar" lang="ar" dir="rtl">الحمام</span>
-      </li>
-    </ol>
+        <p lang="ar" dir="rtl">الحمام</p>
+      </figcaption>
+      <img class="room__can" src="img/blue.png" alt="" loading="lazy">
+    </figure>
   </section>
 
   <section class="use" id="use">
-    <div class="use__can">
-      <img src="img/blue.png" alt="" width="237" height="863">
+    <div class="act act--shake">
+      <div class="act__can"><img src="img/green.png" alt="" width="298" height="1082"></div>
+      <p class="act__w">Shake.</p>
+      <p class="act__ar" lang="ar" dir="rtl">رج العبوة</p>
     </div>
-    <div class="use__body">
-      <ol class="use__steps">
-        <li><b>Shake</b> the can.<span lang="ar" dir="rtl">رج العبوة قبل الاستعمال</span></li>
-        <li><b>Hold it upright</b> and spray into the middle of the room.</li>
-        <li><b>Repeat</b> whenever the smell comes back.</li>
-      </ol>
-      <dl class="use__facts">
-        <div><dt>Format</dt><dd>Aerosol</dd></div>
-        <div><dt>Volume</dt><dd>600 ml</dd></div>
-        <div><dt>Versions</dt><dd>Green, pink, blue</dd></div>
-      </dl>
+    <div class="act act--spray">
+      <div class="act__can"><img src="img/pink.png" alt="" width="222" height="884"><span class="puff"></span><span class="puff"></span><span class="puff"></span></div>
+      <p class="act__w">Spray.</p>
+      <p class="act__ar" lang="ar" dir="rtl">رش في وسط الغرفة</p>
+    </div>
+    <div class="act act--air">
+      <div class="act__can"><img src="img/blue.png" alt="" width="237" height="863"></div>
+      <p class="act__w">Breathe.</p>
+      <p class="act__ar" lang="ar" dir="rtl">تنفس</p>
     </div>
   </section>
 
@@ -164,6 +169,8 @@
   <span>DAX Odor Eliminator</span>
   <span lang="ar" dir="rtl">مزيل الروائح</span>
   <span>600 ml</span>
+  <span>Room photos: Pexels</span>
+  <a class="foot__credit" href="#" target="_blank" rel="noopener">Site made by MS Cyber System</a>
 </footer>
 
 <script src="js/main.js"></script>
