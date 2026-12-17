@@ -1,7 +1,6 @@
-# Car Check Rental
+# DAX Odor Eliminator
 
-Demo site for Car Check Rental, Lebanon. Static HTML, CSS and JS.
+Product site for DAX Odor Eliminator (600 ml aerosol, green, pink, blue). Static HTML, CSS and JS.
 
-- Hero: desert video (Pexels, free license).
-- Cars: white cards with photos from Wikimedia Commons (CC BY-SA 4.0, credits in the footer). They are placeholders until the agency sends photos of its own cars.
-- Booking goes through WhatsApp (+961 70 933 665).
+- `img/*.png`: the three cans cut out from the photos in `img/original/`.
+- Orders: the form sends name, email, phone and quantities to the owner's WhatsApp (+961 70 008 455).

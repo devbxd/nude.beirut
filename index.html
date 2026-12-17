@@ -2,118 +2,161 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Check Rental | Family cars for rent in Lebanon</title>
-<meta name="description" content="Car Check Rental. SUVs and 7 to 8 seat family cars for rent in Lebanon. Book on WhatsApp.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAX Odor Eliminator · مزيل الروائح</title>
+<meta name="description" content="DAX Odor Eliminator, 600 ml aerosol. For smoke, kitchen and bathroom odors.">
+<meta name="theme-color" content="#D9ECE3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Kufi+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="top" id="top">
-  <a href="#" class="brand" aria-label="Car Check Rental">
-    <svg class="brand__icon" viewBox="0 0 64 40" aria-hidden="true"><path d="M14 6h22v4h-6v4h12l6 6h4v-6h4v20h-4v-6h-4l-6 6H22l-6-6h-6v6H6V14h4v6h4z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>
-    <span class="brand__word">CAR<br>CHECK</span>
-  </a>
+<header class="top">
+  <a class="top__brand" href="#">DAX</a>
   <nav class="top__nav">
-    <a href="#cars">Cars</a>
-    <a href="#how">How it works</a>
-    <a href="#book">Book</a>
+    <a href="#range">The range</a>
+    <a href="#rooms">Where</a>
+    <a href="#use">How</a>
   </nav>
-  <a class="top__phone" href="tel:+96170933665">+961 70 933 665</a>
+  <a class="top__order" href="#order">Order</a>
 </header>
 
-<section class="hero">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/desert-poster.jpg">
-    <source src="video/desert.mp4" type="video/mp4">
-  </video>
-  <div class="hero__fade"></div>
-  <div class="hero__text">
-    <p class="hero__small">Car Check Rental &middot; Lebanon</p>
-    <h1>Family cars for rent.</h1>
-    <p class="hero__lead">SUVs and 7 to 8 seaters, inspected before every rental.</p>
-    <p class="hero__ar" lang="ar" dir="rtl">سيارات عائلية للإيجار في لبنان</p>
-    <div class="hero__actions">
-      <a href="#cars" class="btn btn--white">See the cars</a>
-      <a href="https://wa.me/96170933665" target="_blank" rel="noopener" class="link">Message us on WhatsApp</a>
-    </div>
-  </div>
-</section>
-
 <main>
-  <section class="cars" id="cars">
-    <div class="cars__head">
-      <h2>Our cars</h2>
-      <div class="filters" id="filters">
-        <button class="on" data-f="all">All</button>
-        <button data-f="7">7+ seats</button>
-        <button data-f="suv">SUV</button>
-        <button data-f="van">Minivan</button>
-      </div>
+
+  <section class="hero" id="hero">
+    <h1 class="hero__title">
+      <span class="hero__l1">Odor</span>
+      <span class="hero__l2">Eliminator</span>
+    </h1>
+    <div class="hero__stage">
+      <canvas class="mist" id="mist"></canvas>
+      <button class="can can--hero" id="heroCan" type="button" aria-label="Spray">
+        <img src="img/green.png" alt="DAX Odor Eliminator, green can, 600 ml" width="298" height="1082">
+      </button>
+      <span class="hero__hint">tap the can</span>
     </div>
-    <div class="grid" id="grid"></div>
+    <p class="hero__ar" lang="ar" dir="rtl">مزيل الروائح</p>
+    <p class="hero__lead">Smoke, cooking, bathroom.<br>Spray it, and the room is back to clean air.</p>
   </section>
 
-  <section class="how" id="how">
-    <h2>How it works</h2>
-    <ol class="how__list">
-      <li><span>01</span><h3>Choose a car</h3><p>Pick the size that fits your family and your luggage.</p></li>
-      <li><span>02</span><h3>Send your dates</h3><p>One WhatsApp message with your dates and pick-up place. We reply with the price.</p></li>
-      <li><span>03</span><h3>Pick it up</h3><p>Every car is inspected before it leaves: oil, engine, tyres and brakes.</p></li>
+  <section class="range" id="range">
+    <div class="range__pin">
+      <div class="range__bg" id="rangeBg"></div>
+
+      <div class="range__count"><span id="rangeNum">01</span> / 03</div>
+
+      <div class="range__cans">
+        <img class="range__can is-on" src="img/green.png" alt="DAX Odor Eliminator green" data-i="0">
+        <img class="range__can" src="img/pink.png" alt="DAX Odor Eliminator pink" data-i="1">
+        <img class="range__can" src="img/blue.png" alt="DAX Odor Eliminator blue" data-i="2">
+        <span class="range__shadow"></span>
+      </div>
+
+      <div class="range__texts">
+        <div class="range__text is-on" data-i="0">
+          <h2>Green</h2>
+          <p class="range__claim">Clean fresh air</p>
+          <p class="range__claim-ar" lang="ar" dir="rtl">هواء منعش ونظيف</p>
+        </div>
+        <div class="range__text" data-i="1">
+          <h2>Pink</h2>
+          <p class="range__claim">Long lasting freshness</p>
+          <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
+        </div>
+        <div class="range__text" data-i="2">
+          <h2>Blue</h2>
+          <p class="range__claim">Long lasting freshness</p>
+          <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms">
+    <p class="kicker">Made for three rooms</p>
+    <ol class="rooms__list">
+      <li>
+        <span class="rooms__n">01</span>
+        <h3>Smoke</h3>
+        <p>Cigarette smoke that stays in the curtains, the sofa, the car.</p>
+        <span class="rooms__ar" lang="ar" dir="rtl">الدخان</span>
+      </li>
+      <li>
+        <span class="rooms__n">02</span>
+        <h3>Kitchen</h3>
+        <p>Frying, fish, garlic. The smell that is still there the next morning.</p>
+        <span class="rooms__ar" lang="ar" dir="rtl">المطبخ</span>
+      </li>
+      <li>
+        <span class="rooms__n">03</span>
+        <h3>Bathroom</h3>
+        <p>Before guests arrive, or right after you leave it.</p>
+        <span class="rooms__ar" lang="ar" dir="rtl">الحمام</span>
+      </li>
     </ol>
   </section>
 
-  <section class="book" id="book">
-    <div class="book__text">
-      <h2>Book a car</h2>
-      <p>Fill this in and WhatsApp opens with your message ready to send.</p>
-      <dl class="book__info">
-        <dt>Phone</dt><dd><a href="tel:+96170933665">+961 70 933 665</a></dd>
-        <dt>Hours</dt><dd>09:00 – 18:00</dd>
-        <dt>Where</dt><dd>Lebanon</dd>
+  <section class="use" id="use">
+    <div class="use__can">
+      <img src="img/blue.png" alt="" width="237" height="863">
+    </div>
+    <div class="use__body">
+      <p class="kicker">How to use it</p>
+      <ol class="use__steps">
+        <li><b>Shake</b> the can.<span lang="ar" dir="rtl">رج العبوة قبل الاستعمال</span></li>
+        <li><b>Hold it upright</b> and spray into the middle of the room.</li>
+        <li><b>Repeat</b> whenever the smell comes back.</li>
+      </ol>
+      <dl class="use__facts">
+        <div><dt>Format</dt><dd>Aerosol</dd></div>
+        <div><dt>Volume</dt><dd>600 ml</dd></div>
+        <div><dt>Versions</dt><dd>Green, pink, blue</dd></div>
       </dl>
     </div>
-    <form class="form" id="bookForm">
-      <label>Car<select name="car" id="carSelect"></select></label>
-      <div class="form__row">
-        <label>Pick-up date<input type="date" name="from" required></label>
-        <label>Return date<input type="date" name="to" required></label>
-      </div>
-      <label>Pick-up place<input type="text" name="place" placeholder="Beirut, airport..."></label>
-      <label>Name<input type="text" name="name"></label>
-      <button class="btn btn--black" type="submit">Send on WhatsApp</button>
+  </section>
+
+  <section class="order" id="order">
+    <div class="order__head">
+      <p class="kicker">Order</p>
+      <h2 class="order__title">How many<br>do you need?</h2>
+      <p class="order__note">Fill this in and send it. The order goes straight to us on WhatsApp and we call you back to confirm delivery.</p>
+      <p class="order__note" lang="ar" dir="rtl">املأ الطلب وأرسله، يصلنا مباشرة على واتساب ونتصل بك لتأكيد التوصيل.</p>
+    </div>
+    <form class="order__form" id="orderForm" novalidate>
+      <fieldset class="qty">
+        <legend>Cans</legend>
+        <div class="qty__row" data-c="g"><span class="qty__dot"></span><span class="qty__name">Green</span><button type="button" data-d="-1" aria-label="One less green">−</button><output name="Green">0</output><button type="button" data-d="1" aria-label="One more green">+</button></div>
+        <div class="qty__row" data-c="p"><span class="qty__dot"></span><span class="qty__name">Pink</span><button type="button" data-d="-1" aria-label="One less pink">−</button><output name="Pink">0</output><button type="button" data-d="1" aria-label="One more pink">+</button></div>
+        <div class="qty__row" data-c="b"><span class="qty__dot"></span><span class="qty__name">Blue</span><button type="button" data-d="-1" aria-label="One less blue">−</button><output name="Blue">0</output><button type="button" data-d="1" aria-label="One more blue">+</button></div>
+      </fieldset>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+961" required></label>
+      <label class="field"><span>Address <i>(optional)</i></span><input name="address" autocomplete="street-address"></label>
+      <p class="order__err" id="orderErr" role="alert"></p>
+      <button class="order__send" type="submit">Send the order <span aria-hidden="true">→</span></button>
     </form>
   </section>
+
+  <section class="outro">
+    <p class="outro__big">Value<br>for money.</p>
+    <div class="outro__cans">
+      <img src="img/pink.png" alt="" width="222" height="884">
+      <img src="img/green.png" alt="" width="298" height="1082">
+      <img src="img/blue.png" alt="" width="237" height="863">
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
-  <div class="foot__row">
-    <span class="foot__brand"><svg class="brand__icon" viewBox="0 0 64 40" aria-hidden="true"><path d="M14 6h22v4h-6v4h12l6 6h4v-6h4v20h-4v-6h-4l-6 6H22l-6-6h-6v6H6V14h4v6h4z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg> Car Check Rental</span>
-    <a href="tel:+96170933665">+961 70 933 665</a>
-    <span>Lebanon</span>
-  </div>
-  <p class="foot__credits">
-    Video: Pexels. Photos: Wikimedia Commons, CC BY-SA 4.0. Toyota Land Cruiser and RAV4 by Mr.choppers,
-    Kia Carnival by MercurySable99, Hyundai Santa Fe by Elise240SX, Nissan Patrol by EurovisionNim, Kia Sportage by LuvsMG481.
-  </p>
+  <span>DAX Odor Eliminator</span>
+  <span lang="ar" dir="rtl">مزيل الروائح</span>
+  <span>600 ml</span>
 </footer>
-
-<div class="sheet" id="sheet" aria-hidden="true">
-  <div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="s-name">
-    <button class="sheet__close" id="sClose">Close</button>
-    <img class="sheet__img" id="s-img" alt="">
-    <div class="sheet__body">
-      <p class="sheet__make" id="s-make"></p>
-      <h3 class="sheet__name" id="s-name"></h3>
-      <table class="sheet__specs" id="s-specs"></table>
-      <a class="btn btn--black" id="s-wa" target="_blank" rel="noopener">Book on WhatsApp</a>
-    </div>
-  </div>
-</div>
 
 <script src="js/main.js"></script>
 </body>
