@@ -1,7 +1,7 @@
 # Car Check Rental
 
-Family car rental site (demo), Lebanon. Static: open index.html or deploy the folder.
+Demo site for Car Check Rental, Lebanon. Static HTML, CSS and JS.
 
-- Fleet list: top of js/main.js (placeholder family cars)
-- 3D: three.js, model models/ferrari.glb = Ferrari 458 Italia by vicent091036, CC BY 4.0 (from the three.js examples). Same model is used as the 3D preview for every car until real models are added.
-- Booking form opens WhatsApp (+961 70 933 665) with the request prefilled.
+- Hero: desert video (Pexels, free license).
+- Cars: white cards with photos from Wikimedia Commons (CC BY-SA 4.0, credits in the footer). They are placeholders until the agency sends photos of its own cars.
+- Booking goes through WhatsApp (+961 70 933 665).
