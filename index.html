@@ -76,7 +76,6 @@
   </section>
 
   <section class="rooms" id="rooms">
-    <p class="kicker">Made for three rooms</p>
     <ol class="rooms__list">
       <li>
         <span class="rooms__n">01</span>
@@ -104,7 +103,6 @@
       <img src="img/blue.png" alt="" width="237" height="863">
     </div>
     <div class="use__body">
-      <p class="kicker">How to use it</p>
       <ol class="use__steps">
         <li><b>Shake</b> the can.<span lang="ar" dir="rtl">رج العبوة قبل الاستعمال</span></li>
         <li><b>Hold it upright</b> and spray into the middle of the room.</li>
@@ -119,25 +117,35 @@
   </section>
 
   <section class="order" id="order">
-    <div class="order__head">
-      <p class="kicker">Order</p>
-      <h2 class="order__title">How many<br>do you need?</h2>
-      <p class="order__note">Fill this in and send it. The order goes straight to us on WhatsApp and we call you back to confirm delivery.</p>
-      <p class="order__note" lang="ar" dir="rtl">املأ الطلب وأرسله، يصلنا مباشرة على واتساب ونتصل بك لتأكيد التوصيل.</p>
-    </div>
-    <form class="order__form" id="orderForm" novalidate>
-      <fieldset class="qty">
-        <legend>Cans</legend>
-        <div class="qty__row" data-c="g"><span class="qty__dot"></span><span class="qty__name">Green</span><button type="button" data-d="-1" aria-label="One less green">−</button><output name="Green">0</output><button type="button" data-d="1" aria-label="One more green">+</button></div>
-        <div class="qty__row" data-c="p"><span class="qty__dot"></span><span class="qty__name">Pink</span><button type="button" data-d="-1" aria-label="One less pink">−</button><output name="Pink">0</output><button type="button" data-d="1" aria-label="One more pink">+</button></div>
-        <div class="qty__row" data-c="b"><span class="qty__dot"></span><span class="qty__name">Blue</span><button type="button" data-d="-1" aria-label="One less blue">−</button><output name="Blue">0</output><button type="button" data-d="1" aria-label="One more blue">+</button></div>
-      </fieldset>
-      <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
-      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-      <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+961" required></label>
-      <label class="field"><span>Address <i>(optional)</i></span><input name="address" autocomplete="street-address"></label>
-      <p class="order__err" id="orderErr" role="alert"></p>
-      <button class="order__send" type="submit">Send the order <span aria-hidden="true">→</span></button>
+    <form id="orderForm" novalidate>
+      <p class="order__intro">Tap a can to add it.<span lang="ar" dir="rtl">اضغط على العبوة لإضافتها</span></p>
+      <div class="shelf">
+        <div class="shelf__slot" data-k="Green">
+          <button type="button" class="shelf__can" aria-label="Add one green can"><img src="img/green.png" alt="" width="298" height="1082"></button>
+          <div class="shelf__label"><span>Green</span><output name="Green">0</output></div>
+          <button type="button" class="shelf__less" aria-label="Remove one green can">remove one</button>
+        </div>
+        <div class="shelf__slot" data-k="Pink">
+          <button type="button" class="shelf__can" aria-label="Add one pink can"><img src="img/pink.png" alt="" width="222" height="884"></button>
+          <div class="shelf__label"><span>Pink</span><output name="Pink">0</output></div>
+          <button type="button" class="shelf__less" aria-label="Remove one pink can">remove one</button>
+        </div>
+        <div class="shelf__slot" data-k="Blue">
+          <button type="button" class="shelf__can" aria-label="Add one blue can"><img src="img/blue.png" alt="" width="237" height="863"></button>
+          <div class="shelf__label"><span>Blue</span><output name="Blue">0</output></div>
+          <button type="button" class="shelf__less" aria-label="Remove one blue can">remove one</button>
+        </div>
+      </div>
+      <div class="slip">
+        <p class="slip__sum" id="orderSum">Nothing yet.</p>
+        <label class="slip__line"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="slip__line"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <label class="slip__line"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="slip__line"><span>Address</span><input name="address" autocomplete="street-address" placeholder="if you want it delivered"></label>
+        <p class="order__err" id="orderErr" role="alert"></p>
+        <button class="slip__send" type="submit">Send the order on WhatsApp</button>
+        <p class="slip__after">We call you back to confirm.<span lang="ar" dir="rtl">نتصل بك لتأكيد الطلب</span></p>
+      </div>
     </form>
   </section>
 

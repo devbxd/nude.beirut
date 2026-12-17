@@ -128,7 +128,7 @@
   onScroll();
 
   /* ---------- reveal ---------- */
-  var rv = document.querySelectorAll('.rooms__list li, .use__steps li, .use__can, .order__head, .outro__big, .outro__cans');
+  var rv = document.querySelectorAll('.rooms__list li, .use__steps li, .use__can, .shelf, .outro__big, .outro__cans');
   rv.forEach(function (el) { el.classList.add('rv'); });
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -139,14 +139,26 @@
   var form = document.getElementById('orderForm');
   var err = document.getElementById('orderErr');
 
-  form.querySelectorAll('.qty__row').forEach(function (row) {
-    var out = row.querySelector('output');
-    row.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = Math.max(0, Math.min(99, parseInt(out.value, 10) + parseInt(b.dataset.d, 10)));
-        out.value = v;
-        err.textContent = '';
-      });
+  var sum = document.getElementById('orderSum');
+  function updateSum() {
+    var bits = [];
+    form.querySelectorAll('.shelf__slot').forEach(function (s) {
+      var v = parseInt(s.querySelector('output').value, 10);
+      s.classList.toggle('has', v > 0);
+      if (v > 0) bits.push(v + ' ' + s.dataset.k.toLowerCase());
+    });
+    sum.textContent = bits.length ? 'Your order: ' + bits.join(', ') + '.' : 'Nothing yet.';
+  }
+  form.querySelectorAll('.shelf__slot').forEach(function (s) {
+    var out = s.querySelector('output');
+    var btn = s.querySelector('.shelf__can');
+    btn.addEventListener('click', function () {
+      out.value = Math.min(99, parseInt(out.value, 10) + 1);
+      btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
+      err.textContent = ''; updateSum();
+    });
+    s.querySelector('.shelf__less').addEventListener('click', function () {
+      out.value = Math.max(0, parseInt(out.value, 10) - 1); updateSum();
     });
   });
 
@@ -161,14 +173,14 @@
     });
 
     var bad = [];
-    form.querySelectorAll('input').forEach(function (i) { i.classList.remove('bad'); });
+    form.querySelectorAll('.slip__line').forEach(function (l) { l.classList.remove('bad'); });
     if (!f.name.value.trim()) bad.push(f.name);
     if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) bad.push(f.email);
     if (f.phone.value.replace(/\D/g, '').length < 7) bad.push(f.phone);
 
-    if (!count) { err.textContent = 'Pick at least one can.'; return; }
+    if (!count) { err.textContent = 'Tap a can first.'; return; }
     if (bad.length) {
-      bad.forEach(function (i) { i.classList.add('bad'); });
+      bad.forEach(function (i) { i.parentNode.classList.add('bad'); });
       err.textContent = 'Check your name, email and phone.';
       bad[0].focus();
       return;
