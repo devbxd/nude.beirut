@@ -290,7 +290,7 @@ button{font:inherit}
 .hero__ar{font-size:20px; color:var(--ink); margin-top:16px}
 .hero__ar{text-align:left}
 /* products page: range banner, full width */
-.range{background:#fff}
+.range{background:#3048BE}
 .range img{display:block; width:100%; height:auto; max-width:1600px; margin:0 auto}
 .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 @media (max-width:640px){
