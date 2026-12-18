@@ -32,10 +32,11 @@
   paintCount();
   window.addEventListener('storage', paintCount);
 
-  // Free delivery banner: "Shop now" fills the cart up to 2 cans (green, then pink) and opens the cart.
+  // Free delivery banner: "Shop now" fills the cart up to 3 cans (one of each color) and opens the cart.
   if (/[?&]free=1/.test(location.search)) {
-    var fc = read(), fill = ['green', 'pink'], fi = 0;
-    while (count(fc) < 2) { var fk = fill[fi++ % 2]; fc[fk] = (fc[fk] || 0) + 1; }
+    var fc = read();
+    ORDER.forEach(function (k) { if (count(fc) < 3 && !fc[k]) fc[k] = 1; });
+    while (count(fc) < 3) fc.green = (fc.green || 0) + 1;
     write(fc);
     if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
@@ -54,7 +55,7 @@
   var list = $('#cartList');
   if (list) {
     var delivery; // undefined until loaded, null when not set
-    function del(n) { return n >= 2 ? 0 : delivery; } // 2+ cans: free delivery
+    function del(n) { return n >= 3 ? 0 : delivery; } // 3+ cans: free delivery
     var renderCart = function () {
       var c = read();
       var n = count(c);
@@ -195,7 +196,7 @@
       // Backup: if the order cannot be saved, send it to the owner on WhatsApp so it is not lost.
       var viaWhatsApp = function () {
         var msg = 'New order\n\n' + items.map(function (i) { return '- ' + i.product + ' x ' + i.qty; }).join('\n') +
-          (del(n) ? '\nDelivery: ' + usd(del(n)) : (n >= 2 ? '\nDelivery: Free' : '')) + '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
+          (del(n) ? '\nDelivery: ' + usd(del(n)) : (n >= 3 ? '\nDelivery: Free' : '')) + '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
           (pos ? '\nhttps://maps.google.com/?q=' + pos.lat + ',' + pos.lng : '');
         location.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg);
       };

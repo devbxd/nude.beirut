@@ -287,3 +287,5 @@ button{font:inherit}
 /* free delivery banner on the cart page */
 .offer--cart{padding:0 0 24px}
 .offer--free{padding-bottom:56px}
+.hero__ar{font-size:20px; color:var(--ink); margin-top:16px}
+.hero__ar{text-align:left}
