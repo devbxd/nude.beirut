@@ -13,7 +13,8 @@ module.exports = async (req, res) => {
     email: clean(b.email, 120),
     address: clean(b.address, 300),
     lat: Number.isFinite(+b.lat) && b.lat !== null && b.lat !== '' ? +(+b.lat).toFixed(6) : null,
-    lng: Number.isFinite(+b.lng) && b.lng !== null && b.lng !== '' ? +(+b.lng).toFixed(6) : null
+    lng: Number.isFinite(+b.lng) && b.lng !== null && b.lng !== '' ? +(+b.lng).toFixed(6) : null,
+    acc: Number.isFinite(+b.acc) && b.acc !== null && b.acc !== '' ? Math.min(100000, Math.round(+b.acc)) : null
   };
 
   const items = [];

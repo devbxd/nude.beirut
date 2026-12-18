@@ -72,7 +72,7 @@
     var when = d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
     var items = (o.items || []).map(function (i) { return esc(i.qty) + ' × DAX ' + esc(i.product); }).join('<br>');
     var map = (o.lat != null && o.lng != null)
-      ? '<a href="https://maps.google.com/?q=' + encodeURIComponent(o.lat + ',' + o.lng) + '" target="_blank" rel="noopener">Open the location on the map</a>'
+      ? '<a href="https://maps.google.com/?q=' + encodeURIComponent(o.lat + ',' + o.lng) + '" target="_blank" rel="noopener">Open the location on the map</a>' + (o.acc != null ? ' <span style="color:var(--mute)">(± ' + esc(o.acc) + ' m)</span>' : '')
       : '<span style="color:var(--mute)">No GPS location shared</span>';
     var st = o.status || 'new';
     var act = st === 'new'

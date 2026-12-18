@@ -74,18 +74,52 @@
     var pos = null;
     var locBtn = $('#locBtn');
     var locStatus = $('#locStatus');
-    locBtn.addEventListener('click', function () {
-      if (!navigator.geolocation) { locStatus.textContent = 'Location is not available on this device.'; return; }
+    var inApp = /FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|Line\//i.test(navigator.userAgent);
+    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var showPos = function () {
+      locStatus.innerHTML = 'Location added ✓ (± ' + Math.round(pos.acc) + ' m) <a href="https://maps.google.com/?q=' + pos.lat + ',' + pos.lng + '" target="_blank" rel="noopener">check on the map</a>' +
+        (pos.acc > 100 ? '<br>Not very precise: go near a window or outside and tap again.' : '');
+      locStatus.className = 'loc__status ok';
+      locBtn.textContent = 'Update location';
+      locBtn.disabled = false;
+    };
+    var failPos = function (e) {
+      locBtn.disabled = false;
       locStatus.className = 'loc__status';
-      locStatus.textContent = 'Getting your location…';
-      navigator.geolocation.getCurrentPosition(function (p) {
-        pos = { lat: p.coords.latitude, lng: p.coords.longitude };
-        locStatus.textContent = 'Location added ✓';
-        locStatus.className = 'loc__status ok';
-        locBtn.textContent = 'Update location';
-      }, function () {
-        locStatus.textContent = 'Location refused. The address is enough.';
-      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+      if (e && e.code === 1) {
+        locStatus.textContent = inApp
+          ? 'Location is blocked inside this app. Open the site in Safari or Chrome, or just write your address.'
+          : isIOS
+            ? 'Location is blocked. On iPhone: Settings > Privacy > Location Services > Safari Websites > While Using. Or just write your address.'
+            : 'Location is blocked. Tap the lock icon next to the address bar, allow Location, then try again. Or just write your address.';
+      } else {
+        locStatus.textContent = 'Could not find your position. Turn on location (GPS) and try again, or just write your address.';
+      }
+    };
+    locBtn.addEventListener('click', function () {
+      if (!navigator.geolocation || !window.isSecureContext) { locStatus.textContent = 'Location is not available here. Just write your address.'; return; }
+      locBtn.disabled = true;
+      locStatus.className = 'loc__status';
+      locStatus.textContent = 'Finding your exact position… accept the request if your phone asks.';
+      // Watch the GPS for up to 15 s and keep the most precise reading; stop early once it is within 25 m.
+      var best = null;
+      var done = false;
+      var stop = function () {
+        if (done) return;
+        done = true;
+        navigator.geolocation.clearWatch(watch);
+        clearTimeout(timer);
+        if (best) { pos = best; showPos(); } else { failPos({ code: 3 }); }
+      };
+      var watch = navigator.geolocation.watchPosition(function (p) {
+        var c = p.coords;
+        if (!best || c.accuracy < best.acc) best = { lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), acc: c.accuracy };
+        locStatus.textContent = 'Finding your exact position… ± ' + Math.round(best.acc) + ' m';
+        if (best.acc <= 25) stop();
+      }, function (e) {
+        if (e && e.code === 1) { done = true; navigator.geolocation.clearWatch(watch); clearTimeout(timer); failPos(e); }
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+      var timer = setTimeout(stop, 15000);
     });
 
     /* checkout */
@@ -127,6 +161,7 @@
         address: f.address.value.trim(),
         lat: pos ? pos.lat : null,
         lng: pos ? pos.lng : null,
+        acc: pos ? Math.round(pos.acc) : null,
         qty: qty,
         total: n * PRICE
       };
