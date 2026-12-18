@@ -3,7 +3,7 @@ const crypto = require('crypto');
 
 // SHA-256 of the admin password. Set ADMIN_PASSWORD_SHA256 in Vercel to change it.
 const ADMIN_HASH = process.env.ADMIN_PASSWORD_SHA256 ||
-  'e22849213f3544183f523b1b4f2a33c021262bb227876b2a527b4777456ffbb4';
+  'c176023346ec64baa7628048bcc4125b9aa5a2f817a11fe4c8876dfc105681a5';
 
 const PRICE = 9;
 const PRODUCTS = { green: 'Odor Eliminator Green', pink: 'Odor Eliminator Pink', blue: 'Odor Eliminator Blue' };
