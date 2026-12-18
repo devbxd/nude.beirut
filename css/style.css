@@ -297,3 +297,4 @@ button{font:inherit}
   .range{overflow:hidden}
   .range img{margin-top:-13%}
 }
+div.offer__link:hover{transform:none}
