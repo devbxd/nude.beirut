@@ -293,3 +293,7 @@ button{font:inherit}
 .range{background:#fff}
 .range img{display:block; width:100%; height:auto; max-width:1600px; margin:0 auto}
 .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+@media (max-width:640px){
+  .range{overflow:hidden}
+  .range img{margin-top:-13%}
+}
