@@ -275,3 +275,11 @@ button{font:inherit}
   .hero__media{width:auto; margin:0 calc(-1 * var(--pad)); aspect-ratio:768/1000}
   .hero .wrap{padding-bottom:0}
 }
+/* soft fade on the video edges, no hard square */
+.hero__media{background:transparent;
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%); mask-composite:intersect}
+@media (max-width:640px){
+  .hero{background:linear-gradient(to bottom, var(--sky-soft) 0, var(--sky-soft) 62%, var(--bg) 100%)}
+  .hero__media{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 84%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 84%, transparent 100%)}
+}
