@@ -257,3 +257,13 @@ button{font:inherit}
 .setting__msg{width:100%; font-size:13px; color:var(--mute)}
 .setting__msg.ok{color:var(--ok); font-weight:600}
 .setting__msg.bad{color:var(--no)}
+
+/* ---------- launch offer banner, right after the video ---------- */
+.offer{padding:32px 0 0}
+.offer__link{display:block; border-radius:16px; overflow:hidden; box-shadow:0 14px 34px -18px rgba(30,64,168,.55); transition:transform .2s ease}
+.offer__link:hover{transform:translateY(-2px)}
+.offer__link img{width:100%; height:auto}
+@media (max-width:640px){
+  .offer{padding:20px 0 0}
+  .offer__link{border-radius:14px}
+}
