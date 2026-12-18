@@ -34,8 +34,34 @@
   function logout() { key = ''; sessionStorage.removeItem(KEY); show(false); }
 
   function load() {
-    return api('GET').then(function (d) { all = d.orders || []; show(true); render(); });
+    return api('GET').then(function (d) { all = d.orders || []; show(true); render(); loadSettings(); });
   }
+
+  /* ---------- delivery charge ---------- */
+  var sf = $('#settings');
+  var setMsg = $('#setMsg');
+  function loadSettings() {
+    fetch('api/settings', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
+      sf.elements.delivery.value = typeof s.delivery === 'number' ? s.delivery : '';
+    }).catch(function () {});
+  }
+  sf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = sf.elements.delivery.value.trim();
+    setMsg.className = 'setting__msg';
+    setMsg.textContent = 'Saving…';
+    fetch('api/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-key': key },
+      body: JSON.stringify({ delivery: v === '' ? null : Number(v) })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (s) {
+      setMsg.className = 'setting__msg ok';
+      setMsg.textContent = s.delivery === null ? 'Saved: delivery is confirmed by phone.' : s.delivery === 0 ? 'Saved: free delivery.' : 'Saved: delivery is $' + s.delivery + '. Customers see it now.';
+    }).catch(function (x) {
+      setMsg.className = 'setting__msg bad';
+      setMsg.textContent = x === 400 ? 'Enter a number between 0 and 1000.' : 'Could not save. Try again.';
+    });
+  });
 
   $('#login').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -90,6 +116,7 @@
           '<span>' + map + '</span>' +
         '</div>' +
         '<p class="order__items">' + items + '</p>' +
+        (o.delivery ? '<p class="order__items">Delivery $' + esc(o.delivery) + '</p>' : '') +
         '<p class="order__total">Total $' + esc(o.total) + '</p>' +
       '</div>' + act +
     '</article>';

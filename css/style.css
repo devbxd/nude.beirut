@@ -231,3 +231,29 @@ button{font:inherit}
   .order__act{flex-direction:row}
   .order__act .btn{flex:1}
 }
+
+/* ---------- products: the three bottles side by side, no box ---------- */
+.grid{grid-template-columns:repeat(3, 1fr) !important; gap:clamp(10px, 3vw, 40px)}
+.card{border:0; border-radius:0; background:transparent; overflow:visible; text-align:center}
+.card__pic{aspect-ratio:auto; height:clamp(230px, 42vw, 440px); background:transparent; padding:0; align-items:flex-end}
+.card__pic img{height:100%; width:auto; filter:drop-shadow(0 18px 18px rgba(22,32,58,.18))}
+.card__body{padding:16px 0 0; align-items:center}
+.card__row{justify-content:center; gap:10px; margin:6px 0 12px}
+.card .btn{width:100%; max-width:220px}
+.section .grid{padding-top:8px; border-bottom:1px solid var(--line); padding-bottom:36px}
+@media (max-width:640px){
+  .card__brand{font-size:10px}
+  .card__name{font-size:13px; line-height:1.25}
+  .card__name .dot{display:none}
+  .card__price{font-size:16px}
+  .card__size{font-size:11px}
+  .card .btn{height:38px; padding:0 6px; font-size:12px}
+}
+
+/* ---------- cart totals and dashboard setting ---------- */
+.sub{display:flex; justify-content:space-between; padding-top:10px; color:var(--mute); font-size:15px}
+.setting{display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-top:24px}
+.setting .field{flex:1; min-width:200px}
+.setting__msg{width:100%; font-size:13px; color:var(--mute)}
+.setting__msg.ok{color:var(--ok); font-weight:600}
+.setting__msg.bad{color:var(--no)}

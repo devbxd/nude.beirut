@@ -32,6 +32,11 @@
   </form>
 
   <section id="panel" hidden>
+    <form class="box setting" id="settings" novalidate>
+      <label class="field"><span>Delivery charge ($)</span><input name="delivery" type="number" min="0" max="1000" step="0.5" inputmode="decimal" placeholder="e.g. 3"></label>
+      <button class="btn" type="submit">Save</button>
+      <p class="setting__msg" id="setMsg">Added to the total in the customer's cart right away. Leave empty to confirm the price by phone.</p>
+    </form>
     <div class="admin-bar">
       <h1>Orders <button type="button" class="btn btn--ghost" id="refresh" style="height:34px; padding:0 12px; font-size:13px; vertical-align:middle">Refresh</button></h1>
       <div class="tabs" id="tabs">

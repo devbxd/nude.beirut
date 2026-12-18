@@ -24,4 +24,24 @@ function body(req) {
   try { return JSON.parse(req.body || '{}'); } catch (e) { return {}; }
 }
 
-module.exports = { crypto, PRICE, PRODUCTS, STATUSES, isAdmin, clean, body };
+// Shop settings set by the owner from the dashboard (delivery charge), kept in Vercel Blob.
+const SETTINGS_PATH = 'settings/shop.json';
+async function readSettings() {
+  const { get } = require('@vercel/blob');
+  try {
+    const r = await get(SETTINGS_PATH, { access: 'private', useCache: false });
+    if (!r || r.statusCode !== 200) return { delivery: null };
+    const s = JSON.parse(await new Response(r.stream).text());
+    return { delivery: typeof s.delivery === 'number' && s.delivery >= 0 ? s.delivery : null };
+  } catch (e) {
+    return { delivery: null };
+  }
+}
+async function writeSettings(s) {
+  const { put } = require('@vercel/blob');
+  await put(SETTINGS_PATH, JSON.stringify(s), {
+    access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true
+  });
+}
+
+module.exports = { crypto, PRICE, PRODUCTS, STATUSES, isAdmin, clean, body, readSettings, writeSettings };

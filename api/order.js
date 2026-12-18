@@ -1,6 +1,6 @@
 // POST /api/order : a customer places an order. Stored as a private file in Vercel Blob.
 const { put } = require('@vercel/blob');
-const { crypto, PRICE, PRODUCTS, clean, body } = require('./_lib');
+const { crypto, PRICE, PRODUCTS, clean, body, readSettings } = require('./_lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'method' }); }
@@ -30,8 +30,10 @@ module.exports = async (req, res) => {
   }
 
   const id = Date.now().toString(36) + '-' + crypto.randomBytes(8).toString('hex');
+  const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+  const { delivery } = await readSettings();
   const record = Object.assign({ id, created_at: new Date().toISOString(), status: 'new', items,
-    total: items.reduce((s, i) => s + i.qty * i.price, 0) }, order);
+    subtotal, delivery, total: Math.round((subtotal + (delivery || 0)) * 100) / 100 }, order);
 
   try {
     await put('orders/' + id + '.json', JSON.stringify(record), {

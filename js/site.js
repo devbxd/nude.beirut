@@ -11,7 +11,7 @@
   };
   var ORDER = ['green', 'pink', 'blue'];
 
-  function usd(n) { return '$' + n; }
+  function usd(n) { n = Math.round(n * 100) / 100; return '$' + (n % 1 ? n.toFixed(2) : n); }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
@@ -45,6 +45,7 @@
   /* ---------- cart page ---------- */
   var list = $('#cartList');
   if (list) {
+    var delivery; // undefined until loaded, null when not set
     var renderCart = function () {
       var c = read();
       var n = count(c);
@@ -66,9 +67,16 @@
         $('.items__rm', li).addEventListener('click', function () { set(k, 0); renderCart(); });
         list.appendChild(li);
       });
-      $('#cartTotal').textContent = usd(n * PRICE);
+      $('#cartSub').textContent = usd(n * PRICE);
+      $('#cartDel').textContent = delivery === undefined ? '…' : delivery === null ? 'Confirmed by phone' : delivery === 0 ? 'Free' : usd(delivery);
+      $('#cartTotal').textContent = usd(n * PRICE + (delivery || 0));
     };
     renderCart();
+
+    // Delivery charge set by the owner in the dashboard.
+    fetch('api/settings').then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (s) { delivery = typeof s.delivery === 'number' ? s.delivery : null; renderCart(); })
+      .catch(function () { delivery = null; renderCart(); });
 
     /* location */
     var pos = null;
@@ -163,7 +171,7 @@
         lng: pos ? pos.lng : null,
         acc: pos ? Math.round(pos.acc) : null,
         qty: qty,
-        total: n * PRICE
+        total: n * PRICE + (delivery || 0)
       };
 
       var finish = function () {
@@ -177,7 +185,7 @@
       // Backup: if the order cannot be saved, send it to the owner on WhatsApp so it is not lost.
       var viaWhatsApp = function () {
         var msg = 'New order\n\n' + items.map(function (i) { return '- ' + i.product + ' x ' + i.qty; }).join('\n') +
-          '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
+          (delivery ? '\nDelivery: ' + usd(delivery) : '') + '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
           (pos ? '\nhttps://maps.google.com/?q=' + pos.lat + ',' + pos.lng : '');
         location.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg);
       };
