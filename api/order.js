@@ -31,7 +31,9 @@ module.exports = async (req, res) => {
 
   const id = Date.now().toString(36) + '-' + crypto.randomBytes(8).toString('hex');
   const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
-  const { delivery } = await readSettings();
+  const settings = await readSettings();
+  const cans = items.reduce((s, i) => s + i.qty, 0);
+  const delivery = cans >= 2 ? 0 : settings.delivery; // 2+ cans: free delivery
   const record = Object.assign({ id, created_at: new Date().toISOString(), status: 'new', items,
     subtotal, delivery, total: Math.round((subtotal + (delivery || 0)) * 100) / 100 }, order);
 

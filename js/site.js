@@ -32,6 +32,14 @@
   paintCount();
   window.addEventListener('storage', paintCount);
 
+  // Free delivery banner: "Shop now" fills the cart up to 2 cans (green, then pink) and opens the cart.
+  if (/[?&]free=1/.test(location.search)) {
+    var fc = read(), fill = ['green', 'pink'], fi = 0;
+    while (count(fc) < 2) { var fk = fill[fi++ % 2]; fc[fk] = (fc[fk] || 0) + 1; }
+    write(fc);
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  }
+
   $$('[data-add]').forEach(function (b) {
     b.addEventListener('click', function () {
       add(b.dataset.add);
@@ -46,6 +54,7 @@
   var list = $('#cartList');
   if (list) {
     var delivery; // undefined until loaded, null when not set
+    function del(n) { return n >= 2 ? 0 : delivery; } // 2+ cans: free delivery
     var renderCart = function () {
       var c = read();
       var n = count(c);
@@ -68,8 +77,9 @@
         list.appendChild(li);
       });
       $('#cartSub').textContent = usd(n * PRICE);
-      $('#cartDel').textContent = delivery === undefined ? '…' : delivery === null ? 'Confirmed by phone' : delivery === 0 ? 'Free' : usd(delivery);
-      $('#cartTotal').textContent = usd(n * PRICE + (delivery || 0));
+      var d = del(n);
+      $('#cartDel').textContent = d === undefined ? '…' : d === null ? 'Confirmed by phone' : d === 0 ? 'Free' : usd(d);
+      $('#cartTotal').textContent = usd(n * PRICE + (d || 0));
     };
     renderCart();
 
@@ -171,7 +181,7 @@
         lng: pos ? pos.lng : null,
         acc: pos ? Math.round(pos.acc) : null,
         qty: qty,
-        total: n * PRICE + (delivery || 0)
+        total: n * PRICE + (del(n) || 0)
       };
 
       var finish = function () {
@@ -185,7 +195,7 @@
       // Backup: if the order cannot be saved, send it to the owner on WhatsApp so it is not lost.
       var viaWhatsApp = function () {
         var msg = 'New order\n\n' + items.map(function (i) { return '- ' + i.product + ' x ' + i.qty; }).join('\n') +
-          (delivery ? '\nDelivery: ' + usd(delivery) : '') + '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
+          (del(n) ? '\nDelivery: ' + usd(del(n)) : (n >= 2 ? '\nDelivery: Free' : '')) + '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
           (pos ? '\nhttps://maps.google.com/?q=' + pos.lat + ',' + pos.lng : '');
         location.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg);
       };

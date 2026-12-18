@@ -283,3 +283,7 @@ button{font:inherit}
   .hero{background:linear-gradient(to bottom, var(--sky-soft) 0, var(--sky-soft) 62%, var(--bg) 100%)}
   .hero__media{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 4%, #000 90%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 4%, #000 90%, transparent 100%)}
 }
+
+/* free delivery banner on the cart page */
+.offer--cart{padding:0 0 24px}
+.offer--free{padding-bottom:56px}
