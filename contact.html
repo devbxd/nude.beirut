@@ -3,63 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contact · DAX Odor Eliminator</title>
-<meta name="description" content="Contact DAX by WhatsApp or phone.">
-<meta name="theme-color" content="#F3F1EC">
+<title>Contact · JOM Solutions</title>
+<meta name="description" content="JOM Solutions. DAX Odor Eliminator 600 ml, delivered in Lebanon.">
+<meta name="theme-color" content="#1E40A8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="top top--solid">
-  <a class="top__brand" href="index.html">DAX</a>
-  <nav class="top__nav">
-    <a href="index.html" class="top__home">Home</a>
-    <a href="products.html">Products</a>
-    <a href="contact.html" aria-current="page">Contact</a>
-    <a href="cart.html" class="top__cart">Cart <span class="cart-n">0</span></a>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="JOM Solutions, home"><span class="logo__mark">J<span class="logo__o"></span>M</span><span class="logo__sub">SOLUTIONS</span></a>
+    <nav class="top__nav">
+      <a href="index.html" class="hide-m">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="top__cart" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="t">Cart</span><span class="cart-n">0</span></a>
+  </div>
 </header>
 
-<main class="page contact">
-  <div class="page__head">
-    <h1 class="page__title">Contact</h1>
-    <p class="page__sub">A question, a big order for a shop or an office: write to us.<span lang="ar" dir="rtl">تواصل معنا</span></p>
-  </div>
-
-  <div class="contact__grid">
-    <div class="contact__ways">
-      <a class="contact__way" href="https://wa.me/96170008455" target="_blank" rel="noopener"><span>WhatsApp</span><b>+961 70 008 455</b></a>
-      <a class="contact__way" href="tel:+96170008455"><span>Call</span><b>+961 70 008 455</b></a>
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Contact us</h1>
+      <p>A question or a big order for a shop or an office? Write to us.</p>
     </div>
-
-    <form class="slip contact__form" id="contactForm" novalidate>
-      <label class="slip__line"><span>Name</span><input name="name" autocomplete="name" required></label>
-      <label class="slip__line"><span>Phone or email</span><input name="reach" autocomplete="tel" required></label>
-      <label class="slip__line slip__line--area"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
-      <p class="order__err" id="contactErr" role="alert"></p>
-      <button class="slip__send" type="submit">Send on WhatsApp</button>
-    </form>
+  </div>
+  <div class="wrap">
+    <div class="contact" style="padding-top:24px">
+      <div class="ways">
+        <a class="way" href="https://wa.me/96170008455" target="_blank" rel="noopener"><span>WhatsApp</span><b>+961 70 008 455</b></a>
+        <a class="way" href="tel:+96170008455"><span>Call</span><b>+961 70 008 455</b></a>
+      </div>
+      <form class="box form" id="contactForm" novalidate>
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Phone or email</span><input name="reach" required></label>
+        <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+        <p class="err" id="contactErr" role="alert"></p>
+        <button class="btn btn--block" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
   </div>
 </main>
 
 <footer class="foot">
-  <div class="foot__nav">
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="contact.html">Contact</a>
-    <a href="cart.html">Cart</a>
-  </div>
-  <div class="foot__meta">
-    <span>DAX Odor Eliminator · <span lang="ar" dir="rtl">مزيل الروائح</span></span>
-    <span>Room photos: Pexels</span>
-    <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="JOM Solutions, home"><span class="logo__mark">J<span class="logo__o"></span>M</span><span class="logo__sub">SOLUTIONS</span></a>
+    <nav class="foot__nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+    <div class="foot__meta">
+      <span>© JOM Solutions · +961 70 008 455</span>
+      <span>Photos: Pexels</span>
+      <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+    </div>
   </div>
 </footer>
 
+<script src="js/config.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

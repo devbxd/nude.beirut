@@ -1,15 +1,13 @@
-/* Shared by every page: products, cart (kept in localStorage), header count,
-   add-to-cart buttons, product page, cart page, contact form. */
+/* Shop pages: cart in localStorage, add-to-cart buttons, cart and checkout, contact form. */
 (function () {
   'use strict';
 
-  var WHATSAPP = '96170008455';   // owner's WhatsApp, receives orders and messages
-  var PRICE = 9;                  // USD per can, same for the three colors
-
+  var C = window.JOM;
+  var PRICE = C.price;
   var PRODUCTS = {
-    green: { name: 'Green', claim: 'Clean fresh air', ar: 'هواء منعش ونظيف', img: 'img/green.png', w: 298, h: 1082 },
-    pink:  { name: 'Pink',  claim: 'Long lasting freshness', ar: 'انتعاش يدوم طويلاً', img: 'img/pink.png', w: 222, h: 884 },
-    blue:  { name: 'Blue',  claim: 'Long lasting freshness', ar: 'انتعاش يدوم طويلاً', img: 'img/blue.png', w: 237, h: 863 }
+    green: { name: 'Odor Eliminator Green', img: 'img/green.png' },
+    pink:  { name: 'Odor Eliminator Pink',  img: 'img/pink.png' },
+    blue:  { name: 'Odor Eliminator Blue',  img: 'img/blue.png' }
   };
   var ORDER = ['green', 'pink', 'blue'];
 
@@ -18,182 +16,168 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   /* ---------- cart ---------- */
-  var KEY = 'dax-cart';
+  var KEY = 'jom-cart';
   function read() {
     try { var c = JSON.parse(localStorage.getItem(KEY)); return c && typeof c === 'object' ? c : {}; }
     catch (e) { return {}; }
   }
   function write(c) {
     try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
-    paintCount(true);
+    paintCount();
   }
   function count(c) { c = c || read(); return ORDER.reduce(function (n, k) { return n + (c[k] || 0); }, 0); }
-  function add(k, n) { var c = read(); c[k] = Math.min(99, (c[k] || 0) + (n || 1)); write(c); }
+  function add(k) { var c = read(); c[k] = Math.min(99, (c[k] || 0) + 1); write(c); }
   function set(k, n) { var c = read(); if (n > 0) c[k] = Math.min(99, n); else delete c[k]; write(c); }
+  function paintCount() { $$('.cart-n').forEach(function (el) { el.textContent = count(); }); }
+  paintCount();
+  window.addEventListener('storage', paintCount);
 
-  function paintCount(bump) {
-    var n = count();
-    $$('.cart-n').forEach(function (el) {
-      el.textContent = n;
-      if (bump) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  $$('[data-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      add(b.dataset.add);
+      b.textContent = 'Added ✓';
+      b.classList.add('is-done');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = 'Add to cart'; b.classList.remove('is-done'); }, 1400);
     });
-  }
-  paintCount(false);
-  window.addEventListener('storage', function () { paintCount(false); });
-
-  /* ---------- light on the cans ---------- */
-  function shine(img) {
-    var w = document.createElement('span');
-    w.className = 'can';
-    img.parentNode.insertBefore(w, img);
-    w.appendChild(img);
-    var s = document.createElement('span');
-    s.className = 'shine';
-    var u = 'url("' + img.src + '")';
-    s.style.webkitMaskImage = u;
-    s.style.maskImage = u;
-    w.appendChild(s);
-  }
-  window.daxShine = shine;
-  $$('img[data-shine]').forEach(shine);
-
-  /* ---------- add-to-cart buttons ---------- */
-  function wireAdd(root) {
-    $$('[data-add]', root).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var qtyEl = b.dataset.qty ? $(b.dataset.qty) : null;
-        add(b.dataset.add, qtyEl ? parseInt(qtyEl.value, 10) || 1 : 1);
-        var label = b.dataset.label || b.textContent;
-        b.dataset.label = label;
-        b.textContent = 'Added to cart';
-        b.classList.add('is-done');
-        clearTimeout(b._t);
-        b._t = setTimeout(function () { b.textContent = label; b.classList.remove('is-done'); }, 1600);
-      });
-    });
-  }
-  wireAdd(document);
-
-  /* ---------- reveal ---------- */
-  var rv = $$('.room, .act, .outro__big, .outro__cans, .prod');
-  rv.forEach(function (el) { el.classList.add('rv'); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    rv.forEach(function (el) { io.observe(el); });
-  } else {
-    rv.forEach(function (el) { el.classList.add('in'); });
-  }
+  });
 
   /* ---------- cart page ---------- */
   var list = $('#cartList');
   if (list) {
-    var empty = $('#cartEmpty');
-    var full = $('#cartFull');
-    var totalEl = $('#cartTotal');
-
-    var counterCans = $('#counterCans');
-    var d = new Date();
-    var pad = function (x) { return (x < 10 ? '0' : '') + x; };
-    $('#rcDate').textContent = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + '  ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-
     var renderCart = function () {
       var c = read();
       var n = count(c);
-      empty.hidden = n > 0;
-      full.hidden = n === 0;
+      $('#cartEmpty').hidden = n > 0;
+      $('#cartFull').hidden = n === 0;
       list.innerHTML = '';
-      counterCans.innerHTML = '';
       ORDER.forEach(function (k) {
         if (!c[k]) return;
         var p = PRODUCTS[k];
         var li = document.createElement('li');
-        li.className = 'rc__item';
         li.innerHTML =
-          '<p class="rc__line"><span>' + p.name.toUpperCase() + ' 600ML</span><i></i><b>' + usd(c[k] * PRICE) + '</b></p>' +
-          '<p class="rc__ctl"><button type="button" data-d="-1" aria-label="One less">[-]</button>' +
-          '<span>' + c[k] + ' x ' + usd(PRICE) + '</span>' +
-          '<button type="button" data-d="1" aria-label="One more">[+]</button>' +
-          '<button type="button" class="rc__rm">remove</button></p>';
+          '<div class="items__pic"><img src="' + p.img + '" alt=""></div>' +
+          '<div><p class="items__name">DAX ' + p.name + '</p><p class="items__meta">600 ml · ' + usd(PRICE) + '</p>' +
+          '<div class="qty"><button type="button" data-d="-1" aria-label="One less">−</button><output>' + c[k] + '</output><button type="button" data-d="1" aria-label="One more">+</button></div></div>' +
+          '<div class="items__right"><p class="items__sum">' + usd(c[k] * PRICE) + '</p><button type="button" class="items__rm">Remove</button></div>';
         $$('[data-d]', li).forEach(function (b) {
           b.addEventListener('click', function () { set(k, (read()[k] || 0) + parseInt(b.dataset.d, 10)); renderCart(); });
         });
-        $('.rc__rm', li).addEventListener('click', function () { set(k, 0); renderCart(); });
+        $('.items__rm', li).addEventListener('click', function () { set(k, 0); renderCart(); });
         list.appendChild(li);
-        for (var i = 0; i < Math.min(c[k], 6); i++) {
-          var im = document.createElement('img');
-          im.src = p.img;
-          im.alt = '';
-          im.className = 'counter__can counter__can--' + k;
-          counterCans.appendChild(im);
-        }
       });
-      totalEl.textContent = usd(n * PRICE);
+      $('#cartTotal').textContent = usd(n * PRICE);
     };
     renderCart();
 
+    /* location */
+    var pos = null;
+    var locBtn = $('#locBtn');
+    var locStatus = $('#locStatus');
+    locBtn.addEventListener('click', function () {
+      if (!navigator.geolocation) { locStatus.textContent = 'Location is not available on this device.'; return; }
+      locStatus.className = 'loc__status';
+      locStatus.textContent = 'Getting your location…';
+      navigator.geolocation.getCurrentPosition(function (p) {
+        pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+        locStatus.textContent = 'Location added ✓';
+        locStatus.className = 'loc__status ok';
+        locBtn.textContent = 'Update location';
+      }, function () {
+        locStatus.textContent = 'Location refused. The address is enough.';
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+
+    /* checkout */
     var form = $('#checkout');
     var err = $('#checkoutErr');
+    var sendBtn = $('#sendBtn');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
       var c = read();
       var n = count(c);
+      $$('.field', form).forEach(function (l) { l.classList.remove('bad'); });
       var bad = [];
-      $$('.slip__line', form).forEach(function (l) { l.classList.remove('bad'); });
-      if (!f.name.value.trim()) bad.push(f.name);
-      if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) bad.push(f.email);
+      if (!f.first.value.trim()) bad.push(f.first);
+      if (!f.last.value.trim()) bad.push(f.last);
       if (f.phone.value.replace(/\D/g, '').length < 7) bad.push(f.phone);
+      if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) bad.push(f.email);
+      if (!f.address.value.trim()) bad.push(f.address);
       if (!n) { err.textContent = 'Your cart is empty.'; return; }
       if (bad.length) {
         bad.forEach(function (i) { i.parentNode.classList.add('bad'); });
-        err.textContent = 'Check your name, email and phone.';
+        err.textContent = 'Please fill in the fields in red.';
         bad[0].focus();
         return;
       }
       err.textContent = '';
-      var lines = ORDER.filter(function (k) { return c[k]; }).map(function (k) {
-        return '- ' + PRODUCTS[k].name + ' x ' + c[k] + ' = ' + usd(c[k] * PRICE);
+
+      var items = ORDER.filter(function (k) { return c[k]; }).map(function (k) {
+        return { product: PRODUCTS[k].name, qty: c[k] };
       });
-      var msg = 'New order - DAX Odor Eliminator 600 ml\n\n' + lines.join('\n') +
-        '\nTotal: ' + usd(n * PRICE) + '\n\n' +
-        'Name: ' + f.name.value.trim() + '\n' +
-        'Email: ' + f.email.value.trim() + '\n' +
-        'Phone: ' + f.phone.value.trim() +
-        (f.address.value.trim() ? '\nAddress: ' + f.address.value.trim() : '');
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
-      write({});
-      renderCart();
-      $('#cartSent').hidden = false;
-      empty.hidden = true;
+      var qty = {};
+      ORDER.forEach(function (k) { if (c[k]) qty[k] = c[k]; });
+      var order = {
+        first_name: f.first.value.trim(),
+        last_name: f.last.value.trim(),
+        phone: f.phone.value.trim(),
+        email: f.email.value.trim(),
+        address: f.address.value.trim(),
+        lat: pos ? pos.lat : null,
+        lng: pos ? pos.lng : null,
+        qty: qty,
+        total: n * PRICE
+      };
+
+      var finish = function () {
+        write({});
+        $('#cartFull').hidden = true;
+        $('#cartEmpty').hidden = true;
+        $('#cartDone').hidden = false;
+        window.scrollTo(0, 0);
+      };
+
+      // Backup: if the order cannot be saved, send it to the owner on WhatsApp so it is not lost.
+      var viaWhatsApp = function () {
+        var msg = 'New order\n\n' + items.map(function (i) { return '- ' + i.product + ' x ' + i.qty; }).join('\n') +
+          '\nTotal: ' + usd(order.total) + '\n\n' + order.first_name + ' ' + order.last_name + '\n' + order.phone + '\n' + order.email + '\n' + order.address +
+          (pos ? '\nhttps://maps.google.com/?q=' + pos.lat + ',' + pos.lng : '');
+        location.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg);
+      };
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending…';
+      fetch('api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function () { finish(); })
+        .catch(function (status) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Place order';
+          if (status === 400) { err.textContent = 'Please check your details.'; return; }
+          err.innerHTML = 'The order could not be saved. <a href="#" id="waBackup">Send it on WhatsApp instead</a>.';
+          $('#waBackup').addEventListener('click', function (ev) { ev.preventDefault(); finish(); viaWhatsApp(); });
+        });
     });
   }
 
   /* ---------- contact page ---------- */
   var cf = $('#contactForm');
   if (cf) {
-    var cerr = $('#contactErr');
     cf.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = cf.elements;
-      $$('.slip__line', cf).forEach(function (l) { l.classList.remove('bad'); });
-      var bad = [];
-      if (!f.name.value.trim()) bad.push(f.name);
-      if (!f.reach.value.trim()) bad.push(f.reach);
-      if (!f.message.value.trim()) bad.push(f.message);
+      $$('.field', cf).forEach(function (l) { l.classList.remove('bad'); });
+      var bad = ['name', 'reach', 'message'].filter(function (k) { return !f[k].value.trim(); }).map(function (k) { return f[k]; });
       if (bad.length) {
         bad.forEach(function (i) { i.parentNode.classList.add('bad'); });
-        cerr.textContent = 'Fill in the three lines.';
-        bad[0].focus();
+        $('#contactErr').textContent = 'Please fill in the three fields.';
         return;
       }
-      cerr.textContent = '';
-      var msg = 'Message from the DAX website\n\n' +
-        'Name: ' + f.name.value.trim() + '\n' +
-        'Phone or email: ' + f.reach.value.trim() + '\n\n' +
-        f.message.value.trim();
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+      $('#contactErr').textContent = '';
+      var msg = 'Message from the website\n\nName: ' + f.name.value.trim() + '\nPhone or email: ' + f.reach.value.trim() + '\n\n' + f.message.value.trim();
+      window.open('https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
     });
   }
 })();

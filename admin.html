@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orders · JOM Solutions</title>
+<meta name="description" content="JOM Solutions. DAX Odor Eliminator 600 ml, delivered in Lebanon.">
+<meta name="theme-color" content="#1E40A8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="JOM Solutions, home"><span class="logo__mark">J<span class="logo__o"></span>M</span><span class="logo__sub">SOLUTIONS</span></a>
+    <nav class="top__nav"><a href="index.html">Shop</a></nav>
+    <button class="btn btn--ghost" id="logout" type="button" hidden style="height:38px">Log out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="box form login" id="login" hidden novalidate>
+    <h2>Orders</h2>
+    <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn btn--block" type="submit">Log in</button>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="admin-bar">
+      <h1>Orders <button type="button" class="btn btn--ghost" id="refresh" style="height:34px; padding:0 12px; font-size:13px; vertical-align:middle">Refresh</button></h1>
+      <div class="tabs" id="tabs">
+        <button type="button" data-f="new" class="on">New</button>
+        <button type="button" data-f="accepted">Accepted</button>
+        <button type="button" data-f="refused">Refused</button>
+        <button type="button" data-f="all">All</button>
+      </div>
+    </div>
+    <div class="orders" id="orders"></div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -3,156 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DAX Odor Eliminator · مزيل الروائح</title>
-<meta name="description" content="DAX Odor Eliminator, 600 ml aerosol. For smoke, kitchen and bathroom odors.">
-<meta name="theme-color" content="#D9ECE3">
+<title>JOM Solutions · DAX Odor Eliminator</title>
+<meta name="description" content="JOM Solutions. DAX Odor Eliminator 600 ml, delivered in Lebanon.">
+<meta name="theme-color" content="#1E40A8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="is-home">
+<body>
 
 <header class="top">
-  <a class="top__brand" href="index.html">DAX</a>
-  <nav class="top__nav">
-    <a href="index.html" class="top__home" aria-current="page">Home</a>
-    <a href="products.html">Products</a>
-    <a href="contact.html">Contact</a>
-    <a href="cart.html" class="top__cart">Cart <span class="cart-n">0</span></a>
-  </nav>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="JOM Solutions, home"><span class="logo__mark">J<span class="logo__o"></span>M</span><span class="logo__sub">SOLUTIONS</span></a>
+    <nav class="top__nav">
+      <a href="index.html" class="hide-m" aria-current="page">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="top__cart" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="t">Cart</span><span class="cart-n">0</span></a>
+  </div>
 </header>
 
 <main>
-
-  <section class="hero" id="hero">
-    <h1 class="hero__title">
-      <span class="hero__l1">Odor</span>
-      <span class="hero__l2">Eliminator</span>
-    </h1>
-    <div class="hero__stage">
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-label="The green DAX Odor Eliminator can spraying a fine mist">
-        <source src="video/hero.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p class="hero__ar" lang="ar" dir="rtl">مزيل الروائح</p>
-    <p class="hero__lead">Smoke, cooking, bathroom.<br>Spray it, and the room is back to clean air.<a class="hero__shop" href="products.html">Shop the three colors</a></p>
-  </section>
-
-  <section class="range" id="range">
-    <div class="range__pin">
-      <div class="range__bg" id="rangeBg"></div>
-
-      <div class="range__count"><span id="rangeNum">01</span> / 03</div>
-
-      <div class="range__cans">
-        <img class="range__can is-on" src="img/green.png" alt="DAX Odor Eliminator green" data-i="0">
-        <img class="range__can" src="img/pink.png" alt="DAX Odor Eliminator pink" data-i="1">
-        <img class="range__can" src="img/blue.png" alt="DAX Odor Eliminator blue" data-i="2">
-        <span class="range__shadow"></span>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="hero__kicker">DAX Odor Eliminator · 600 ml</p>
+        <h1>Bad smells out.<br>Fresh air in.</h1>
+        <p class="hero__text">For cigarette smoke, cooking and bathroom odors. Three colors, $9 a can, delivered in Lebanon.</p>
+        <p class="hero__ar" lang="ar" dir="rtl">مزيل الروائح، توصيل في لبنان</p>
+        <div class="hero__btns">
+          <a class="btn" href="products.html">Shop now</a>
+          <a class="btn btn--ghost" href="contact.html">Contact us</a>
+        </div>
       </div>
-
-      <div class="range__texts">
-        <div class="range__text is-on" data-i="0">
-          <h2>Green</h2>
-          <p class="range__claim">Clean fresh air</p>
-          <p class="range__claim-ar" lang="ar" dir="rtl">هواء منعش ونظيف</p>
-          <p class="range__price">$9 · 600 ml</p>
-          <div class="range__act"><button type="button" class="buy" data-add="green">Add to cart</button><a href="products.html#green">See all products</a></div>
-        </div>
-        <div class="range__text" data-i="1">
-          <h2>Pink</h2>
-          <p class="range__claim">Long lasting freshness</p>
-          <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
-          <p class="range__price">$9 · 600 ml</p>
-          <div class="range__act"><button type="button" class="buy" data-add="pink">Add to cart</button><a href="products.html#pink">See all products</a></div>
-        </div>
-        <div class="range__text" data-i="2">
-          <h2>Blue</h2>
-          <p class="range__claim">Long lasting freshness</p>
-          <p class="range__claim-ar" lang="ar" dir="rtl">انتعاش يدوم طويلاً</p>
-          <p class="range__price">$9 · 600 ml</p>
-          <div class="range__act"><button type="button" class="buy" data-add="blue">Add to cart</button><a href="products.html#blue">See all products</a></div>
-        </div>
+      <div class="hero__media">
+        <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-label="DAX Odor Eliminator green can spraying">
+          <source src="video/hero.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
   </section>
 
-  <section class="rooms" id="rooms">
-    <figure class="room">
-      <img class="room__photo" src="img/room-smoke.jpg" alt="" loading="lazy">
-      <figcaption class="room__text">
-        <h3>Smoke</h3>
-        <p>Cigarette smoke that stays in the curtains, the sofa, the car.</p>
-        <p lang="ar" dir="rtl">الدخان</p>
-      </figcaption>
-      <img class="room__can" src="img/green.png" alt="" loading="lazy">
-    </figure>
-    <figure class="room">
-      <img class="room__photo" src="img/room-kitchen.jpg" alt="" loading="lazy">
-      <figcaption class="room__text">
-        <h3>Kitchen</h3>
-        <p>Frying, fish, garlic. The smell that is still there the next morning.</p>
-        <p lang="ar" dir="rtl">روائح الطبخ</p>
-      </figcaption>
-      <img class="room__can" src="img/pink.png" alt="" loading="lazy">
-    </figure>
-    <figure class="room">
-      <img class="room__photo" src="img/room-bath.jpg" alt="" loading="lazy">
-      <figcaption class="room__text">
-        <h3>Bathroom</h3>
-        <p>Before guests arrive, or right after you leave it.</p>
-        <p lang="ar" dir="rtl">الحمام</p>
-      </figcaption>
-      <img class="room__can" src="img/blue.png" alt="" loading="lazy">
-    </figure>
-  </section>
-
-  <section class="use" id="use">
-    <div class="act act--shake">
-      <div class="act__can"><img src="img/green.png" alt="" width="298" height="1082"></div>
-      <p class="act__w">Shake.</p>
-      <p class="act__ar" lang="ar" dir="rtl">رج العبوة</p>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>Our products</h2>
+        <a href="products.html">See all</a>
+      </div>
+    <div class="grid">
+      <article class="card" id="green">
+        <div class="card__pic"><img src="img/green.png" alt="DAX Odor Eliminator Green, 600 ml" width="298" height="1082" loading="lazy"></div>
+        <div class="card__body">
+          <p class="card__brand">DAX</p>
+          <h3 class="card__name"><span class="dot dot--green"></span>Odor Eliminator Green</h3>
+          <p class="card__desc">Clean fresh air. For smoke, cooking and bathroom odors.</p>
+          <div class="card__row"><span class="card__price">$9</span><span class="card__size">600 ml</span></div>
+          <button type="button" class="btn btn--block" data-add="green">Add to cart</button>
+        </div>
+      </article>
+      <article class="card" id="pink">
+        <div class="card__pic"><img src="img/pink.png" alt="DAX Odor Eliminator Pink, 600 ml" width="222" height="884" loading="lazy"></div>
+        <div class="card__body">
+          <p class="card__brand">DAX</p>
+          <h3 class="card__name"><span class="dot dot--pink"></span>Odor Eliminator Pink</h3>
+          <p class="card__desc">Long lasting freshness. For smoke, cooking and bathroom odors.</p>
+          <div class="card__row"><span class="card__price">$9</span><span class="card__size">600 ml</span></div>
+          <button type="button" class="btn btn--block" data-add="pink">Add to cart</button>
+        </div>
+      </article>
+      <article class="card" id="blue">
+        <div class="card__pic"><img src="img/blue.png" alt="DAX Odor Eliminator Blue, 600 ml" width="237" height="863" loading="lazy"></div>
+        <div class="card__body">
+          <p class="card__brand">DAX</p>
+          <h3 class="card__name"><span class="dot dot--blue"></span>Odor Eliminator Blue</h3>
+          <p class="card__desc">Long lasting freshness. For smoke, cooking and bathroom odors.</p>
+          <div class="card__row"><span class="card__price">$9</span><span class="card__size">600 ml</span></div>
+          <button type="button" class="btn btn--block" data-add="blue">Add to cart</button>
+        </div>
+      </article>
     </div>
-    <div class="act act--spray">
-      <div class="act__can"><img src="img/pink.png" alt="" width="222" height="884"><span class="puff"></span><span class="puff"></span><span class="puff"></span></div>
-      <p class="act__w">Spray.</p>
-      <p class="act__ar" lang="ar" dir="rtl">رش في وسط الغرفة</p>
-    </div>
-    <div class="act act--air">
-      <div class="act__can"><img src="img/blue.png" alt="" width="237" height="863"></div>
-      <p class="act__w">Breathe.</p>
-      <p class="act__ar" lang="ar" dir="rtl">تنفس</p>
     </div>
   </section>
 
-  <section class="outro">
-    <div class="outro__left"><p class="outro__big">Value<br>for money.</p><a class="outro__shop" href="products.html">$9 a can. Shop now</a></div>
-    <div class="outro__cans">
-      <img src="img/pink.png" alt="" width="222" height="884">
-      <img src="img/green.png" alt="" width="298" height="1082">
-      <img src="img/blue.png" alt="" width="237" height="863">
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section__head"><h2>Where to use it</h2></div>
+      <div class="uses">
+        <div class="use"><img src="img/room-smoke.jpg" alt="" loading="lazy"><div><h3>Smoke</h3><p>Cigarette smoke in the curtains, the sofa, the car.</p></div></div>
+        <div class="use"><img src="img/room-kitchen.jpg" alt="" loading="lazy"><div><h3>Kitchen</h3><p>Frying, fish, garlic. The smell that stays.</p></div></div>
+        <div class="use"><img src="img/room-bath.jpg" alt="" loading="lazy"><div><h3>Bathroom</h3><p>Before guests arrive, or right after.</p></div></div>
+      </div>
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>How to use it</h2></div>
+      <ol class="steps">
+        <li><b>Shake the can</b><span>رج العبوة قبل الاستعمال</span></li>
+        <li><b>Spray into the middle of the room</b><span>Hold the can upright.</span></li>
+        <li><b>Repeat when needed</b><span>Whenever the smell comes back.</span></li>
+      </ol>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
-  <div class="foot__nav">
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="contact.html">Contact</a>
-    <a href="cart.html">Cart</a>
-  </div>
-  <div class="foot__meta">
-    <span>DAX Odor Eliminator · <span lang="ar" dir="rtl">مزيل الروائح</span></span>
-    <span>Room photos: Pexels</span>
-    <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="JOM Solutions, home"><span class="logo__mark">J<span class="logo__o"></span>M</span><span class="logo__sub">SOLUTIONS</span></a>
+    <nav class="foot__nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+    <div class="foot__meta">
+      <span>© JOM Solutions · +961 70 008 455</span>
+      <span>Photos: Pexels</span>
+      <a class="foot__credit" href="https://mscybersystem.site/" target="_blank" rel="noopener">Site made by MS Cyber System</a>
+    </div>
   </div>
 </footer>
 
+<script src="js/config.js"></script>
 <script src="js/site.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>

@@ -1,1 +1,3 @@
 video-ai/
+node_modules/
+.vercel/

@@ -1,7 +1,7 @@
-# DAX Odor Eliminator
+# JOM Solutions shop
 
-Shop site for DAX Odor Eliminator (600 ml aerosol, green, pink, blue, $9 a can). Static HTML, CSS and JS.
+Shop for DAX Odor Eliminator (600 ml, green, pink, blue, $9). Static pages on Vercel plus two small functions for orders.
 
-- `index.html` home, `products.html` the three products with add to cart, `cart.html` cart and checkout, `contact.html`.
-- The cart is kept in the browser (localStorage). Checkout and contact messages go to the owner's WhatsApp (+961 70 008 455). Price and number are at the top of `js/site.js`.
-- `img/*.png`: cans cut out from `img/original/`. Room photos from Pexels. Hero video made with Hailuo.
+- Pages: `index.html`, `products.html`, `cart.html` (checkout with GPS location), `contact.html`, `admin.html` (orders, accept / refuse).
+- Orders are saved as private files in Vercel Blob by `api/order.js`. `admin.html` reads and updates them through `api/orders.js`, protected by a password (only its SHA-256 is in `api/_lib.js`; set `ADMIN_PASSWORD_SHA256` in Vercel to change it).
+- One-time setup in Vercel: Project → Storage → Create → Blob (private) → connect it to this project, then redeploy. Until then, checkout offers to send the order on WhatsApp.

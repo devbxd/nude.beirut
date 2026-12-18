@@ -1,0 +1,9 @@
+{
+  "name": "jom-solutions-shop",
+  "private": true,
+  "description": "JOM Solutions shop: static pages plus two Vercel functions that store orders in Vercel Blob.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
+}
